@@ -2,6 +2,7 @@ module
 
 public import Astral.External.LafondScornavacca2019.Construction
 public import Astral.Basic.Finset
+public import Phylogenetics.ForMathlib.Data.Finset.Basic
 public import Mathlib.Data.Nat.Choose.Bounds
 
 /-!

@@ -166,7 +166,7 @@ omit [Fintype X] in
 neither `c` nor `d`. -/
 theorem inter_four_eq_pair_iff {a b c d : X} (h : ({a, b, c, d} : Finset X).card = 4)
     {D : Finset X} : D ∩ {a, b, c, d} = {a, b} ↔ a ∈ D ∧ b ∈ D ∧ c ∉ D ∧ d ∉ D := by
-  obtain ⟨hab, hac, had, hbc, hbd, hcd⟩ := ne_of_card_four h
+  obtain ⟨hab, hac, had, hbc, hbd, hcd⟩ := Finset.ne_of_card_four h
   constructor
   · intro hD
     have hm := fun z => Finset.ext_iff.1 hD z
@@ -323,7 +323,7 @@ theorem exists_eq_pair_of_mem' {X : Type*} [DecidableEq X] {P : Finset X} {a : X
 
 theorem card_wzq (i j : Fin N) {x y : Fin n} (hxy : x ≠ y) :
     ({wl i, sp x, sp y, zl j} : Finset (Leaf n N)).card = 4 :=
-  TreeMetric.card_four_of_ne (by simp) (by simp) (by simp) (by simpa using hxy) (by simp) (by simp)
+  Finset.card_four_of_ne (by simp) (by simp) (by simp) (by simpa using hxy) (by simp) (by simp)
 
 /-- The quartet tree `wx|yz` for the leaf `i` of `W`, the leaf `j` of `Z` and two elements. -/
 def wzq (i j : Fin N) (x y : Fin n) (hxy : x ≠ y) : QuartetTree (Leaf n N) :=

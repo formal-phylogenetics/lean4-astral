@@ -4,6 +4,7 @@ public import Astral.Approach.MQSST
 public import Phylogenetics.Tree.Metric
 public import Phylogenetics.Tree.Detach
 public import Astral.Basic.Finset
+public import Phylogenetics.ForMathlib.Data.Finset.Basic
 
 /-!
 # Tripartitions, and the two nodes of a quartet tree

@@ -52,7 +52,7 @@ theorem isSplitBy_quartetTree_iff {X : Type*} [DecidableEq X] {A B C : Finset X}
     IsSplitBy A B C (quartetTree a b c d h) ↔
       ((a ∈ A ∧ b ∈ B ∨ b ∈ A ∧ a ∈ B) ∧ c ∈ C ∧ d ∈ C) ∨
         ((c ∈ A ∧ d ∈ B ∨ d ∈ A ∧ c ∈ B) ∧ a ∈ C ∧ b ∈ C) := by
-  obtain ⟨hab, hac, had, hbc, hbd, hcd⟩ := ne_of_card_four h
+  obtain ⟨hab, hac, had, hbc, hbd, hcd⟩ := Finset.ne_of_card_four h
   have hval : (quartetTree a b c d h).val = {{a, b}, {c, d}} := rfl
   have htaxa : (quartetTree a b c d h).taxa = {a, b} ∪ {c, d} := by
     simp [QuartetTree.taxa]

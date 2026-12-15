@@ -58,7 +58,7 @@ Status of the formalization:
 | Result | Where the paper uses it | Source | Theorem in `External/` | Argument |
 | --- | --- | --- | --- | --- |
 | No anomalous unrooted gene tree on four taxa: for a binary species tree on four taxa, the matching unrooted gene tree is strictly more probable than every other unrooted topology | Proof of Theorem 2, "Unrooted quartet trees do not have anomaly zones (Degnan, 2013)" | J. H. Degnan, Syst. Biol. 62 (2013) 574-590 | [`External.Degnan2013.unrootedDist_lt_matching`](../../Astral/External/Degnan2013/FourTaxa.lean#L117) | The argument of Allman, Degnan, Rhodes 2011, Section 4.1: the four-taxon unrooted probabilities `1 - (2/3)e^{-t}` against `(1/3)e^{-t}`, from lean4-allman2011. Degnan derives the fact from the most probable rooted gene tree (p. 574), which alone does not compare unrooted probabilities |
-| Marginalization: the gene trees restricted to a set of taxa follow the multispecies coalescent on the restricted species tree | Proof of Theorem 2, implicitly: Degnan's statement is applied to each set of four species | E. S. Allman, J. H. Degnan, J. A. Rhodes, J. Math. Biol. 62 (2011) 833-862, Lemma 5 | [`External.Allman2011.lemma5`](../../Astral/External/Allman2011/Lemma5.lean#L27) | The source's argument, in lean4-allman2011 ([`Allman2011.lemma5`](https://github.com/formal-phylogenetics/lean4-allman2011/blob/85e3e995b5e7a1407cc815a37c57e7d6ee4f8797/Allman2011/Identifiability/Lemma5.lean#L56)) |
+| Marginalization: the gene trees restricted to a set of taxa follow the multispecies coalescent on the restricted species tree | Proof of Theorem 2, implicitly: Degnan's statement is applied to each set of four species | E. S. Allman, J. H. Degnan, J. A. Rhodes, J. Math. Biol. 62 (2011) 833-862, Lemma 5 | [`External.Allman2011.lemma5`](../../Astral/External/Allman2011/Lemma5.lean#L27) | The source's argument, in lean4-allman2011 ([`Allman2011.lemma5`](https://github.com/formal-phylogenetics/lean4-allman2011/blob/23a7a2c97e4ed486efd8b64a05c6a9097352b8ef/Allman2011/Identifiability/Lemma5.lean#L56)) |
 | A linear ordering satisfies a triple `(a, b, c)` of distinct elements if and only if exactly two of `a < b`, `b < c`, `c < a` hold in it | The reduction below | M. Lafond, C. Scornavacca, Theor. Comput. Sci. 769 (2019) 1-17, Lemma 1 | [`External.LafondScornavacca2019.isCyclic_iff`](../../Astral/External/LafondScornavacca2019/Construction.lean#L38) | The source's case check |
 | The reduction from Cyclic Ordering: an instance with `m` triples on `n` elements is satisfiable exactly when some binary tree shares at least `K_wz + K_out + 4m\|W\|\|Z\|` quartet trees, with multiplicity, with the six augmented caterpillars of each triple | Section 2, the NP-hardness of the problem, which the paper cites from Jiang et al. 2001 (E1); stated for the paper's score in [`Astral.cyclicOrdering_iff`](../../Astral/Approach/Hardness.lean#L62) | Lafond, Scornavacca 2019, the correctness of the reduction in the proof of Theorem 1 | [`External.LafondScornavacca2019.reduction`](../../Astral/External/LafondScornavacca2019/Reduction.lean#L200) | The source's construction and counts, with rooted caterpillars of `N > 6mn⁴` leaves for `W` and `Z`. For the converse, in place of the source's Lemma 3 (every optimal tree is a `(W, Z)`-augmented caterpillar), the relation `wx\|yz` of any tree is a strict partial order, whose linear extensions, one for each pair of leaves `w`, `z`, play the role of the source's ordering (Section 11) |
 | The construction of the reduction "can be carried out in polynomial time" | The NP-hardness of the problem, through the reduction | Lafond, Scornavacca 2019, proof of Theorem 1 | [`External.LafondScornavacca2019.computableInPolyTime_toInstance`](../../Astral/External/LafondScornavacca2019/PolyTime.lean#L245) | The construction computed on lists of natural numbers, with the elements renamed below `3m` and the source's threshold, defined through the count `\|B(T)\|`, in closed form ([`External.LafondScornavacca2019.bCount_eq`](../../Astral/External/LafondScornavacca2019/Threshold.lean#L92)), certified with the polynomial-time combinators of the CSLib frontier library; the source gives no argument |
@@ -69,9 +69,9 @@ Status of the formalization:
 | Fact | Where | In the formalization |
 | --- | --- | --- |
 | The strong law of large numbers | Theorem 2: frequencies of gene tree topologies converge to their probabilities | `ProbabilityTheory.strong_law_ae_real` (Mathlib), in [`Astral.ae_tendsto_freq`](../../Astral/Approach/Theorem2.lean#L45) |
-| A binary tree is determined by its quartet trees | Theorem 2: the maximum of the score is unique | [`Phylogenetics.subset_of_forall_displays`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/10b63503e039bd264af3d7a6f9b680b67d77fb00/Phylogenetics/Tree/Splits.lean#L737) (lean4-phylogenetics), in [`Astral.eq_of_forall_displays`](../../Astral/Approach/Theorem1.lean#L153) |
-| The species tree's topology has positive probability as a gene tree | Theorem 2, default mode | [`Phylogenetics.geneTreeDist_pos`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/10b63503e039bd264af3d7a6f9b680b67d77fb00/Phylogenetics/NMSC/Basic.lean#L75) (lean4-phylogenetics), in [`Astral.pos_prob_matching`](../../Astral/Approach/Theorem2.lean#L222) |
-| The multispecies coalescent defines a probability distribution on gene trees | Theorem 2 | [`Allman2011.rootedDist_nonneg`](https://github.com/formal-phylogenetics/lean4-allman2011/blob/85e3e995b5e7a1407cc815a37c57e7d6ee4f8797/Allman2011/Model.lean#L43), [`Allman2011.rootedDist_sum`](https://github.com/formal-phylogenetics/lean4-allman2011/blob/85e3e995b5e7a1407cc815a37c57e7d6ee4f8797/Allman2011/Model.lean#L49), [`Allman2011.unrootedDist_nonneg`](https://github.com/formal-phylogenetics/lean4-allman2011/blob/85e3e995b5e7a1407cc815a37c57e7d6ee4f8797/Allman2011/Model.lean#L55) (lean4-allman2011) |
+| A binary tree is determined by its quartet trees | Theorem 2: the maximum of the score is unique | [`Phylogenetics.subset_of_forall_displays`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/Tree/Splits.lean#L1074) (lean4-phylogenetics), in [`Astral.eq_of_forall_displays`](../../Astral/Approach/Theorem1.lean#L153) |
+| The species tree's topology has positive probability as a gene tree | Theorem 2, default mode | [`Phylogenetics.geneTreeDist_pos`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/NMSC/Basic.lean#L75) (lean4-phylogenetics), in [`Astral.pos_prob_matching`](../../Astral/Approach/Theorem2.lean#L222) |
+| The multispecies coalescent defines a probability distribution on gene trees | Theorem 2 | [`Allman2011.rootedDist_nonneg`](https://github.com/formal-phylogenetics/lean4-allman2011/blob/23a7a2c97e4ed486efd8b64a05c6a9097352b8ef/Allman2011/Model.lean#L43), [`Allman2011.rootedDist_sum`](https://github.com/formal-phylogenetics/lean4-allman2011/blob/23a7a2c97e4ed486efd8b64a05c6a9097352b8ef/Allman2011/Model.lean#L49), [`Allman2011.unrootedDist_nonneg`](https://github.com/formal-phylogenetics/lean4-allman2011/blob/23a7a2c97e4ed486efd8b64a05c6a9097352b8ef/Allman2011/Model.lean#L55) (lean4-allman2011) |
 | Independent copies of a random gene tree exist | Theorem 2's model ([`Astral.IsMSCSample`](../../Astral/Approach/Coalescent.lean#L47)) | `MeasureTheory.Measure.infinitePi` (Mathlib), in [`Astral.exists_isMSCSample`](../../Astral/Approach/Coalescent.lean#L60) |
 
 ### Does the paper use each cited result correctly?
@@ -188,14 +188,14 @@ quartet trees of the gene trees minus the score, so the median tree is the MQSST
 
 This definition depends only on the four leaves, not on the topology of the quartet tree. For a
 quartet tree induced by a binary tree, at the nodes of that tree, it agrees with the mapping of
-Lemma 1 ([`Astral.isMappedByLeafSet_iff`](../../Astral/Approach/Tripartitions.lean#L545)). For the weights `W(N)`, which compare the quartet trees of
+Lemma 1 ([`Astral.isMappedByLeafSet_iff`](../../Astral/Approach/Tripartitions.lean#L546)). For the weights `W(N)`, which compare the quartet trees of
 the gene trees with the tripartitions of a candidate species tree, it does not: `ac|bd` is mapped by
 its leaf set to the tripartition `({a, b}|{c}|{d})` of the tree `ab|cd`, which does not induce it
-([`Astral.isMappedByLeafSet_not_isAnchoredAt`](../../Astral/Approach/Tripartitions.lean#L652)). With this reading, `W(N)` would be
+([`Astral.isMappedByLeafSet_not_isAnchoredAt`](../../Astral/Approach/Tripartitions.lean#L653)). With this reading, `W(N)` would be
 `k · F(|A|, |B|, |C|)` for `k` binary gene trees, whatever their topologies. The main text uses the
 topology ("the number of quartet trees ... that would be satisfied by any species tree that includes
 that tripartition"), and the formula for `W(N)` counts with it (E4); the formalization defines the
-mapping with it ([`Phylogenetics.IsAnchoredAt`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/10b63503e039bd264af3d7a6f9b680b67d77fb00/Phylogenetics/Tree/AstralDP.lean#L53)).
+mapping with it ([`Phylogenetics.IsAnchoredAt`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/Tree/AstralDP.lean#L83)).
 
 ### E10. Supplement, page 3, "`C(A) = max_{T_A} Σ_{q ∈ I} c(q, T_A)` ... where `T_A` is a rooted binary tree on taxon set `A`", and page 5, "the best MQSST score that can be achieved is half of `C(S)`"
 
@@ -213,7 +213,7 @@ The recursion of page 4 takes the maximum over `A' ⊂ A; A' ∈ X*`, and that o
 `S' ⊂ S`. The main text requires both parts to be in `X*` ("dividing each set `A ∈ X*` into `A'` and
 `A - A'` (each of which must be in `X*`)"), and Theorem 1 needs it: otherwise the output can have a
 cluster whose bipartition is not in `X`. The formalization follows the main text
-([`Phylogenetics.astralSplits`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/10b63503e039bd264af3d7a6f9b680b67d77fb00/Phylogenetics/Tree/AstralDP.lean#L905)).
+([`Phylogenetics.astralSplits`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/Tree/AstralDP.lean#L1006)).
 
 ### E12. Supplement, Theorem 1, "ASTRAL runs in `O(n²kx²)` time"
 
@@ -252,19 +252,19 @@ of each step and proves the bounds for `k ≥ 1` ([`Astral.supp_theorem1`](../..
 
 | Result | Hypothesis that is not needed | Lean |
 | --- | --- | --- |
-| Supplement, Lemma 1 | The tree is binary: the statement holds for every unrooted tree that induces the quartet tree, at its nodes of degree three or more | [`Astral.lemma1`](../../Astral/Approach/Tripartitions.lean#L167) takes an unrooted tree |
-| The number `F(a, b, c)` of quartet trees at a node | The tree is binary: the count holds at any node with three sides | [`Astral.node_count`](../../Astral/Approach/Tripartitions.lean#L456) takes any family of which `{A, B, C}` is a vertex partition |
+| Supplement, Lemma 1 | The tree is binary: the statement holds for every unrooted tree that induces the quartet tree, at its nodes of degree three or more | [`Astral.lemma1`](../../Astral/Approach/Tripartitions.lean#L168) takes an unrooted tree |
+| The number `F(a, b, c)` of quartet trees at a node | The tree is binary: the count holds at any node with three sides | [`Astral.node_count`](../../Astral/Approach/Tripartitions.lean#L457) takes any family of which `{A, B, C}` is a vertex partition |
 | Supplement, `QI(M, M')` | `M` is a tripartition of the species: three pairwise disjoint sets suffice | [`Astral.qi_eq_card`](../../Astral/Approach/Weights.lean#L600) |
 | Supplement, `W(N) = Σ_g Σ_M QI(N, M)` | `N` is a tripartition of the species: three pairwise disjoint sets suffice | [`Astral.supp_W`](../../Astral/Approach/Weights.lean#L749) |
 
 ## 6. How the formalization reads the paper
 
 - Trees are those of lean4-phylogenetics. An unrooted tree on the species `X` is the set of the
-  sides of its splits, trivial ones included ([`Phylogenetics.IsUnrootedTree`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/10b63503e039bd264af3d7a6f9b680b67d77fb00/Phylogenetics/Tree/Defs.lean#L49)); a rooted tree is the
-  set of its clusters ([`Phylogenetics.IsHierarchy`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/10b63503e039bd264af3d7a6f9b680b67d77fb00/Phylogenetics/Hierarchy/Defs.lean#L32)). A node of degree three or more of an unrooted
-  tree is the partition of the species it induces ([`Phylogenetics.IsVertexPartition`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/10b63503e039bd264af3d7a6f9b680b67d77fb00/Phylogenetics/Tree/Splits.lean#L784)): for a binary
-  tree, its tripartition ([`Astral.vertices`](../../Astral/Approach/Tripartitions.lean#L41)). A quartet tree is the pair of its cherries
-  ([`Phylogenetics.QuartetTree`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/10b63503e039bd264af3d7a6f9b680b67d77fb00/Phylogenetics/Tree/Defs.lean#L67)).
+  sides of its splits, trivial ones included ([`Phylogenetics.IsUnrootedTree`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/Tree/Defs.lean#L52)); a rooted tree is the
+  set of its clusters ([`Phylogenetics.IsHierarchy`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/Hierarchy/Defs.lean#L32)). A node of degree three or more of an unrooted
+  tree is the partition of the species it induces ([`Phylogenetics.IsVertexPartition`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/Tree/Splits.lean#L1138)): for a binary
+  tree, its tripartition ([`Astral.vertices`](../../Astral/Approach/Tripartitions.lean#L42)). A quartet tree is the pair of its cherries
+  ([`Phylogenetics.QuartetTree`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/Tree/Defs.lean#L79)).
 - The gene trees are a list `𝒯 : Fin k → Finset (Finset X)`, so a topology may repeat; the weight
   of a quartet tree is the number of gene trees that induce it ([`Astral.geneWeight`](../../Astral/Approach/MQSST.lean#L57)), and the score
   of a tree the sum of the weights of its quartet trees ([`Astral.score`](../../Astral/Approach/MQSST.lean#L61)).
@@ -273,15 +273,15 @@ of each step and proves the bounds for `k ≥ 1` ([`Astral.supp_theorem1`](../..
   included ([`Astral.DrawsFrom`](../../Astral/Approach/MQSST.lean#L53)). The default mode takes all the bipartitions of the gene trees,
   trivial ones included ([`Astral.defaultBipartitions`](../../Astral/Approach/MQSST.lean#L73)), the exact version all bipartitions
   ([`Astral.allBipartitions`](../../Astral/Approach/MQSST.lean#L77)).
-- The recursion is that of lean4-phylogenetics ([`Phylogenetics.astralValue`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/10b63503e039bd264af3d7a6f9b680b67d77fb00/Phylogenetics/Tree/AstralDP.lean#L922)), with values in
+- The recursion is that of lean4-phylogenetics ([`Phylogenetics.astralValue`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/Tree/AstralDP.lean#L1023)), with values in
   `WithBot ℝ`: `⊥` for a set with no binary tree with clusters in `X*`. Its term at `A = S` is
   `W(A'|S - A'|∅)`, which is 0 by the definition of `W` ([`Astral.astralValue_univ`](../../Astral/Approach/Recursion.lean#L710)), the
   supplement's convention for the root. Backtracking is any rule for breaking ties
-  ([`Phylogenetics.IsTraceback`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/10b63503e039bd264af3d7a6f9b680b67d77fb00/Phylogenetics/Tree/AstralDP.lean#L955)): a tree that ASTRAL can return ([`Astral.IsAstralOutput`](../../Astral/Approach/MQSST.lean#L83)) is the
+  ([`Phylogenetics.IsTraceback`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/Tree/AstralDP.lean#L1056)): a tree that ASTRAL can return ([`Astral.IsAstralOutput`](../../Astral/Approach/MQSST.lean#L83)) is the
   unrooted tree of one of them. "ASTRAL returns `T`" ([`Astral.Returns`](../../Astral/Approach/MQSST.lean#L89)) means that it returns a tree
   and that every tree it can return is `T`.
 - A rooted tree `T_A` of the supplement on part of the species is a binary rooted tree on `A`
-  ([`Phylogenetics.IsBinaryClusterTree`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/10b63503e039bd264af3d7a6f9b680b67d77fb00/Phylogenetics/Tree/AstralDP.lean#L550)). Its nodes are its clusters, with the tripartition formed by
+  ([`Phylogenetics.IsBinaryClusterTree`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/Tree/AstralDP.lean#L597)). Its nodes are its clusters, with the tripartition formed by
   their two children and the rest of the species. The non-root nodes of a binary rooted tree on all
   the species are the nodes of its unrooted tree, with the same tripartitions
   ([`Astral.card_filter_isAnchorOf_erase`](../../Astral/Approach/Recursion.lean#L343)), which carries Lemma 1 to the rooted trees of the dynamic
@@ -348,12 +348,12 @@ Generated from [`scripts/Audit.lean`](../../scripts/Audit.lean).
 | --- | --- | --- |
 | MQSST over all trees | [`Astral.mqsst_not_optimal_of_nonbinary`](../../Astral/Approach/Nonbinary.lean#L106) | – |
 | NP-hard | [`Astral.mqsst_npHard`](../../Astral/Approach/NPHard.lean#L375) | [`External.LafondScornavacca2019.reduction`](../../Astral/External/LafondScornavacca2019/Reduction.lean#L200), [`External.LafondScornavacca2019.computableInPolyTime_toInstance`](../../Astral/External/LafondScornavacca2019/PolyTime.lean#L245), [`External.GalilMegiddo1977.cyclicOrdering_npComplete`](../../Astral/External/GalilMegiddo1977/NPComplete.lean#L22) |
-| Two nodes | [`Astral.two_nodes`](../../Astral/Approach/Tripartitions.lean#L588) | – |
-| Node count | [`Astral.node_count`](../../Astral/Approach/Tripartitions.lean#L456) | – |
-| Supp. Lemma 1 | [`Astral.lemma1`](../../Astral/Approach/Tripartitions.lean#L167) | – |
-| Supp. mapped | [`Astral.isMappedByLeafSet_iff_nonempty`](../../Astral/Approach/Tripartitions.lean#L482) | – |
-| Supp. mapped, nodes | [`Astral.isMappedByLeafSet_iff`](../../Astral/Approach/Tripartitions.lean#L545) | – |
-| Supp. mapped, counterex. | [`Astral.isMappedByLeafSet_not_isAnchoredAt`](../../Astral/Approach/Tripartitions.lean#L652) | – |
+| Two nodes | [`Astral.two_nodes`](../../Astral/Approach/Tripartitions.lean#L589) | – |
+| Node count | [`Astral.node_count`](../../Astral/Approach/Tripartitions.lean#L457) | – |
+| Supp. Lemma 1 | [`Astral.lemma1`](../../Astral/Approach/Tripartitions.lean#L168) | – |
+| Supp. mapped | [`Astral.isMappedByLeafSet_iff_nonempty`](../../Astral/Approach/Tripartitions.lean#L483) | – |
+| Supp. mapped, nodes | [`Astral.isMappedByLeafSet_iff`](../../Astral/Approach/Tripartitions.lean#L546) | – |
+| Supp. mapped, counterex. | [`Astral.isMappedByLeafSet_not_isAnchoredAt`](../../Astral/Approach/Tripartitions.lean#L653) | – |
 | C-meaning | [`Astral.nodeCount_spec`](../../Astral/Approach/Recursion.lean#L507) | – |
 | C-meaning, value | [`Astral.astralValue_eq_sup_nodeCount`](../../Astral/Approach/Recursion.lean#L655) | – |
 | Supp. total support | [`Astral.total_support`](../../Astral/Approach/Recursion.lean#L637) | – |
@@ -536,7 +536,7 @@ Neither builds on the paper, nor the paper on them; neither solves MQSST exactly
 ### Formalizations
 
 - lean4-phylogenetics, the root of the collection that this repository belongs to, defines ASTRAL's
-  recursion and backtracking ([`Phylogenetics.astralValue`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/10b63503e039bd264af3d7a6f9b680b67d77fb00/Phylogenetics/Tree/AstralDP.lean#L922), [`Phylogenetics.IsTraceback`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/10b63503e039bd264af3d7a6f9b680b67d77fb00/Phylogenetics/Tree/AstralDP.lean#L955)) and proves
+  recursion and backtracking ([`Phylogenetics.astralValue`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/Tree/AstralDP.lean#L1023), [`Phylogenetics.IsTraceback`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/Tree/AstralDP.lean#L1056)) and proves
   the optimality part of Theorem 1 by an argument on rooted trees; this formalization uses its
   definitions and proves Theorem 1 by the paper's argument. lean4-allman2011 formalizes Allman,
   Degnan and Rhodes 2011, and this formalization uses it for the cited results.
@@ -568,13 +568,13 @@ Neither builds on the paper, nor the paper on them; neither solves MQSST exactly
 - Lemma 1, the third side. The supplement's step that the paths from `x₁` and `x₂` to `y₂` join at
   the same node `u` follows from the side of the tree that separates the two cherries: it holds
   `x₁, x₂`, which `u` separates, so its complement, with `y₁, y₂`, lies in one side of `u`. The
-  argument does not need the tree to be binary. Checked in Lean ([`Astral.lemma1`](../../Astral/Approach/Tripartitions.lean#L167)).
+  argument does not need the tree to be binary. Checked in Lean ([`Astral.lemma1`](../../Astral/Approach/Tripartitions.lean#L168)).
 - The two nodes of a quartet tree, on rooted trees. On a binary rooted tree, the two nodes are found
   without the unrooted tree: for each cherry, the least cluster containing it if it avoids the other
   cherry, and otherwise the parent of the largest cluster containing the other cherry and avoiding
   it. This proves the final score directly on the rooted trees of the dynamic program, without the
   correspondence between their nodes and those of the unrooted tree. Checked in Lean
-  ([`Phylogenetics.IsHierarchy.card_filter_isAnchorOf`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/10b63503e039bd264af3d7a6f9b680b67d77fb00/Phylogenetics/Tree/AstralDP.lean#L427) in lean4-phylogenetics, and the bound
+  ([`Phylogenetics.IsHierarchy.card_filter_isAnchorOf`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/Tree/AstralDP.lean#L474) in lean4-phylogenetics, and the bound
   [`Astral.card_filter_isAnchorOf_le`](../../Astral/Approach/Recursion.lean#L423) for any rooted tree); the formalization follows the paper's
   route through Lemma 1.
 - Lafond and Scornavacca's Theorem 1 without their Lemma 3. The converse of the reduction takes an
@@ -597,7 +597,8 @@ Neither builds on the paper, nor the paper on them; neither solves MQSST exactly
   time and NP are those of the CSLib frontier library, which a Challenge may not import. They can be
   restated in the vocabulary of Mathlib and CSLib, as the package lean4-complexity does for its
   Palomar entry.
-- [`Astral/Basic/`](../../Astral/Basic) holds two lemmas on finite sets and binomial coefficients, candidates for Mathlib.
+- [`Astral/Basic/`](../../Astral/Basic) holds the identity `2 · C(n, 2) = n (n - 1)`, a candidate for
+  Mathlib.
 - The tripartitions of a binary tree, Lemma 1, the count `F(a, b, c)`, `QI`, the weight formula and
   the correspondence between the nodes of rooted and unrooted trees serve every paper of the ASTRAL
   family (ASTRAL-II, ASTRAL-III, weighted ASTRAL, ASTRAL-Pro); by the conventions of the collection

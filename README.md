@@ -46,7 +46,7 @@ The theorems marked ✓ are compared with their statements in the Challenge
 | Exact version | [`Astral.exact_version`](Astral/Approach/Theorem1.lean#L137) | With all bipartitions, every tree ASTRAL can return has the largest score among all binary trees. |
 | Theorem 2 ✓ | [`Astral.theorem2_exact`](Astral/Approach/Theorem2.lean#L332) | For a binary species tree and independent gene trees under the multispecies coalescent, the probability that ASTRAL run exactly returns the unrooted species tree tends to 1. |
 | Theorem 2 ✓ | [`Astral.theorem2_default`](Astral/Approach/Theorem2.lean#L356) | The same in default mode. |
-| Supplement, Lemma 1 | [`Astral.lemma1`](Astral/Approach/Tripartitions.lean#L167) | Each quartet tree `x₁x₂\|y₁y₂` induced by a tree maps to exactly two of its nodes. |
+| Supplement, Lemma 1 | [`Astral.lemma1`](Astral/Approach/Tripartitions.lean#L168) | Each quartet tree `x₁x₂\|y₁y₂` induced by a tree maps to exactly two of its nodes. |
 | Section 2, the recursion | [`Astral.astralValue_eq_sup_nodeCount`](Astral/Approach/Recursion.lean#L655) | `C(A)` is the largest total support of a rooted binary tree on `A` with clusters in `X*`. |
 | Section 2, the final score | [`Astral.final_score`](Astral/Approach/Recursion.lean#L730) | `C(S)` is twice the score of the tree that backtracking produces. |
 | Supplement, the weights | [`Astral.supp_W`](Astral/Approach/Weights.lean#L749) | `W(N) = Σ_g Σ_{M ∈ Tri(g)} QI(N, M)` for binary gene trees. |
@@ -156,7 +156,7 @@ libraries: build them first (`lake build Phylogenetics PhyloSpeciesTree Allman20
 | --- | --- |
 | [`Astral/Approach/`](Astral/Approach) | The paper's results: MQSST, the tripartitions and Lemma 1, the weights, the recursion, Theorem 1 and the running times, the coalescent, Theorem 2, the median tree, the counterexamples, the NP-hardness |
 | [`Astral/External/`](Astral/External) | The results the paper takes from other works, proved ([README](Astral/External/README.md)) |
-| [`Astral/Basic/`](Astral/Basic) | General lemmas on finite sets ([README](Astral/Basic/README.md)) |
+| [`Astral/Basic/`](Astral/Basic) | General lemmas on binomial coefficients ([README](Astral/Basic/README.md)) |
 | [`Astral/Defs.lean`](Astral/Defs.lean), [`Astral/Bridge.lean`](Astral/Bridge.lean) | The Challenge's definitions in Mathlib's vocabulary, and their agreement with the library's |
 | [`palomar/Astral/`](palomar/Astral) | The Palomar submission |
 | [`docs/Astral/`](docs/Astral) | The audit report, the credits, the routes of the paper's proofs |
