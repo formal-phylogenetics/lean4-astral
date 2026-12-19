@@ -40,9 +40,9 @@ variable {X : Type*} [Fintype X] [DecidableEq X]
 /-- The bipartition `(A | S - A)` with side `A`: the unordered pair of its two sides. -/
 def bipartition (A : Finset X) : Finset (Finset X) := {A, Aᶜ}
 
-/-- A bipartition of the species: the pair of the two sides of a split, both nonempty. -/
-def IsBipartition (b : Finset (Finset X)) : Prop :=
-  ∃ A : Finset X, A.Nonempty ∧ Aᶜ.Nonempty ∧ b = bipartition A
+/-- A bipartition of the species: the pair of the two sides of a split, both nonempty
+(`Phylogenetics.IsSplit`). -/
+abbrev IsBipartition (b : Finset (Finset X)) : Prop := IsSplit b
 
 /-- `X*` (`xstar`), the sets that are a side of a bipartition of `𝒳` (Mirarab et al. 2014,
 Section 2: "`A ∈ X*` if and only if the bipartition `(A|S - A) ∈ X`"). -/
@@ -101,7 +101,7 @@ theorem drawsFrom_iff_subset_sides {T : Finset (Finset X)} {𝒳 : Finset (Finse
   · intro h A hA
     obtain ⟨b, hb, hAb⟩ := mem_biUnion.1 (h hA)
     obtain ⟨B, -, -, rfl⟩ := h𝒳 b hb
-    simp only [bipartition, id, mem_insert, mem_singleton] at hAb
+    simp only [id, mem_insert, mem_singleton] at hAb
     rcases hAb with rfl | rfl
     · exact hb
     · simpa [bipartition, pair_comm] using hb
@@ -112,7 +112,7 @@ theorem compl_mem_sides {𝒳 : Finset (Finset (Finset X))} (h𝒳 : ∀ b ∈ �
   obtain ⟨b, hb, hAb⟩ := mem_biUnion.1 hA
   obtain ⟨B, -, -, rfl⟩ := h𝒳 b hb
   refine mem_biUnion.2 ⟨_, hb, ?_⟩
-  simp only [bipartition, id, mem_insert, mem_singleton] at hAb ⊢
+  simp only [id, mem_insert, mem_singleton] at hAb ⊢
   rcases hAb with rfl | rfl
   · exact Or.inr rfl
   · exact Or.inl (compl_compl B)

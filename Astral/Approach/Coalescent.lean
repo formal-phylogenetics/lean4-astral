@@ -265,9 +265,9 @@ theorem four_sum_displays {Y : Type*} [Fintype Y] [DecidableEq Y] (hY : Fintype.
       · rcases mem_insert.1 hCy with h | h
         · exact hT (by rw [h])
         · rw [mem_singleton.1 h] at hT
-          exact hT (External.Degnan2013.treeOfClusters_compl hY2 hPne hPu)
+          exact hT (Phylogenetics.treeOfClusters_compl hY2 hPu hPne)
       · rcases mem_insert.1 hCy with h | h
-        · rw [← h, External.Degnan2013.treeOfClusters_compl hY2 hBne hBu] at hT
+        · rw [← h, Phylogenetics.treeOfClusters_compl hY2 hBu hBne] at hT
           exact hT rfl
         · have : B = P := by
             have := congrArg compl (mem_singleton.1 h)

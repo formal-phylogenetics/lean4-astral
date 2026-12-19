@@ -8,6 +8,8 @@ public import Phylogenetics.NMSC.Basic
 public import Phylogenetics.Network.OfHierarchy
 public import Allman2011.Model
 public import Phylogenetics.MSC.History
+public import Phylogenetics.Hierarchy.Quartets
+public import PhyloAstral.Dominance
 
 /-!
 # Theorem 2: statistical consistency
@@ -175,48 +177,14 @@ theorem ae_eventually_margin {σ : SpeciesTree X} (hσ : σ.IsBinary) {Ω : Type
   · exact Eventually.of_forall fun _ h => absurd h hs
 
 /-- **The unique maximum, from the margins.** If each quartet tree of a binary tree `T*` has a larger
-weight than either of its alternatives, then `T*` has a larger score than every other binary tree. -/
+weight than either of its alternatives, then `T*` has a larger score than every other binary tree:
+the dominance of `T*` for the weights `w(·, 𝒯)` (`PhyloAstral.quartetSupport_lt_of_dominates`). -/
 theorem score_lt_of_margin {k : ℕ} {𝒯 : Fin k → Finset (Finset X)} {Tstar : Finset (Finset X)}
     (hTs : IsBinaryTree Tstar)
     (hm : ∀ s r : QuartetTree X, Displays Tstar s → r ∈ s.alternatives →
       geneWeight 𝒯 r < geneWeight 𝒯 s)
-    {T : Finset (Finset X)} (hT : IsBinaryTree T) (hne : T ≠ Tstar) : score 𝒯 T < score 𝒯 Tstar := by
-  have hUs := hTs.isUnrootedTree
-  have hU := hT.isUnrootedTree
-  -- the quartet tree of `T*` on the four species of `q`
-  let star : QuartetTree X → QuartetTree X := fun q => (hTs.exists_displays q.card_taxa).choose
-  have hstar : ∀ q, star q ∈ treesOn q.taxa ∧ Displays Tstar (star q) := fun q =>
-    (hTs.exists_displays q.card_taxa).choose_spec
-  have hle : ∀ q, Displays T q → geneWeight 𝒯 q ≤ geneWeight 𝒯 (star q) := fun q _ => by
-    by_cases h : q = star q
-    · rw [← h]
-    · refine (hm (star q) q (hstar q).2 (QuartetTree.mem_alternatives.2
-        ⟨(mem_treesOn.1 (hstar q).1).symm, h⟩)).le
-  -- `T` misses a quartet tree of `T*`
-  obtain ⟨q₀, hq₀, hq₀'⟩ : ∃ q, Displays T q ∧ ¬ Displays Tstar q := by
-    by_contra hno
-    push Not at hno
-    exact hne (eq_of_forall_displays hT hTs hno)
-  have hq₀s : q₀ ≠ star q₀ := fun h => hq₀' (h ▸ (hstar q₀).2)
-  unfold score quartetSupport
-  rw [← sum_filter, ← sum_filter]
-  calc ∑ q ∈ univ.filter (fun q => Displays T q), geneWeight 𝒯 q
-      < ∑ q ∈ univ.filter (fun q => Displays T q), geneWeight 𝒯 (star q) := by
-        refine sum_lt_sum (fun q hq => hle q (mem_filter.1 hq).2) ⟨q₀, mem_filter.2 ⟨mem_univ _, hq₀⟩,
-          ?_⟩
-        exact hm (star q₀) q₀ (hstar q₀).2 (QuartetTree.mem_alternatives.2
-          ⟨(mem_treesOn.1 (hstar q₀).1).symm, hq₀s⟩)
-    _ = ∑ q ∈ univ.filter (fun q => Displays Tstar q), geneWeight 𝒯 q := by
-        refine sum_bij (fun q _ => star q) (fun q _ => mem_filter.2 ⟨mem_univ _, (hstar q).2⟩)
-          (fun q hq q' hq' h => ?_) (fun q' hq' => ?_) (fun _ _ => rfl)
-        · have ht : q.taxa = q'.taxa := by
-            rw [← mem_treesOn.1 (hstar q).1, ← mem_treesOn.1 (hstar q').1, h]
-          exact hU.displays_unique (mem_filter.1 hq).2 (mem_filter.1 hq').2 ht
-        · obtain ⟨q, hq, hdq⟩ := hT.exists_displays q'.card_taxa
-          refine ⟨q, mem_filter.2 ⟨mem_univ _, hdq⟩, ?_⟩
-          have ht : (star q).taxa = q'.taxa := by
-            rw [mem_treesOn.1 (hstar q).1, mem_treesOn.1 hq]
-          exact hUs.displays_unique (hstar q).2 (mem_filter.1 hq').2 ht
+    {T : Finset (Finset X)} (hT : IsBinaryTree T) (hne : T ≠ Tstar) : score 𝒯 T < score 𝒯 Tstar :=
+  PhyloAstral.quartetSupport_lt_of_dominates hTs (fun s hs r hr => hm s r hs hr) hT hne
 
 /-- The topology of the species tree has positive probability as a gene tree. -/
 theorem pos_prob_matching {σ : SpeciesTree X} (hσ : σ.IsBinary) :
@@ -306,7 +274,7 @@ theorem unique_max {σ : SpeciesTree X} (hσ : σ.IsBinary) {Ω : Type*}
     filter_upwards [ae_eventually_margin hσ hG] with ω hω
     filter_upwards [hω] with k hk
     exact fun T hT hne => score_lt_of_margin
-      (isBinaryTree_iff.2 ⟨σ.clusters, ⟨σ.isHierarchy, hσ⟩, rfl⟩) hk hT hne
+      (SpeciesTree.isBinaryTree_unroot hσ) hk hT hne
   exact ⟨h, tendsto_measure_of_ae_eventually h⟩
 
 /-- **A gene tree with the topology of the species tree** (`thm2:gene-tree`, Mirarab et al. 2014,
@@ -338,7 +306,7 @@ theorem theorem2_exact {σ : SpeciesTree X} (hσ : σ.IsBinary) {Ω : Type*}
     obtain ⟨x, -⟩ := σ.nonempty_of_mem univ σ.univ_mem
     exact ⟨x⟩
   have hTs : IsBinaryTree (unroot σ.clusters) :=
-    isBinaryTree_iff.2 ⟨σ.clusters, ⟨σ.isHierarchy, hσ⟩, rfl⟩
+    SpeciesTree.isBinaryTree_unroot hσ
   refine tendsto_measure_of_ae_eventually ?_
   filter_upwards [(unique_max hσ hG).1] with ω hω
   filter_upwards [hω] with k hk
@@ -359,7 +327,7 @@ theorem theorem2_default {σ : SpeciesTree X} (hσ : σ.IsBinary) {Ω : Type*}
     Tendsto (fun k => P {ω | Returns (geneTrees G k ω) (defaultBipartitions (geneTrees G k ω))
       (unroot σ.clusters)}) atTop (𝓝 1) := by
   have hTs : IsBinaryTree (unroot σ.clusters) :=
-    isBinaryTree_iff.2 ⟨σ.clusters, ⟨σ.isHierarchy, hσ⟩, rfl⟩
+    SpeciesTree.isBinaryTree_unroot hσ
   refine tendsto_measure_of_ae_eventually ?_
   filter_upwards [(unique_max hσ hG).1, (gene_tree_eq hσ hG).1,
     ae_isBinaryHierarchy hG] with ω hω hω' hH

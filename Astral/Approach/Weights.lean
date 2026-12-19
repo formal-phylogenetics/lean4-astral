@@ -117,26 +117,7 @@ theorem isSplitBy_of_subset {D₁ D₂ D₃ : Finset X} (h₁₂ : Disjoint D₁
   rw [← hReq, sdiff_sdiff_right_self, inter_eq_right.2 (s.subset_taxa hQ)]
   exact hQ₃
 
-omit [Fintype X] in
-/-- A quartet tree with a cherry split between `E₁` and `E₂` and the other inside `E₃`: its species
-lie in the three parts, each part meets them, and a cherry lies inside `E₃`. -/
-theorem IsSplitBy.cover {E₁ E₂ E₃ : Finset X} {s : QuartetTree X} (h : IsSplitBy E₁ E₂ E₃ s) :
-    s.taxa ⊆ E₁ ∪ E₂ ∪ E₃ ∧ (s.taxa ∩ E₁).Nonempty ∧ (s.taxa ∩ E₂).Nonempty ∧
-      (s.taxa ∩ E₃).Nonempty ∧ ∃ Q ∈ s.val, Q ⊆ E₃ := by
-  obtain ⟨a, ha, b, hb, hab, hsub⟩ := h
-  have hR := s.sdiff_mem hab
-  obtain ⟨z, hz⟩ : (s.taxa \ {a, b}).Nonempty := by
-    rw [← card_pos, s.card_of_mem hR]
-    norm_num
-  refine ⟨fun x hx => ?_, ⟨a, mem_inter.2 ⟨s.subset_taxa hab (by simp), ha⟩⟩,
-    ⟨b, mem_inter.2 ⟨s.subset_taxa hab (by simp), hb⟩⟩, ⟨z, mem_inter.2 ⟨(mem_sdiff.1 hz).1, hsub hz⟩⟩,
-    _, hR, hsub⟩
-  by_cases hx' : x ∈ ({a, b} : Finset X)
-  · rcases mem_insert.1 hx' with rfl | hx'
-    · exact mem_union_left _ (mem_union_left _ ha)
-    · rw [mem_singleton.1 hx']
-      exact mem_union_left _ (mem_union_right _ hb)
-  · exact mem_union_right _ (hsub (mem_sdiff.2 ⟨hx, hx'⟩))
+@[deprecated (since := "2026-12-14")] alias IsSplitBy.cover := Phylogenetics.IsSplitBy.cover
 
 omit [Fintype X] in
 /-- **Association, by the parts that the species meet.** For three pairwise disjoint parts, a
@@ -149,14 +130,14 @@ theorem isAnchoredAt_iff {D₁ D₂ D₃ : Finset X} (h₁₂ : Disjoint D₁ D�
       ∃ Q ∈ s.val, Q ⊆ D₁ ∨ Q ⊆ D₂ ∨ Q ⊆ D₃ := by
   constructor
   · rintro (h | h | h)
-    · obtain ⟨hc, h₁, h₂, h₃, Q, hQ, hQs⟩ := IsSplitBy.cover h
+    · obtain ⟨hc, h₁, h₂, h₃, Q, hQ, hQs⟩ := h.cover
       exact ⟨hc, h₁, h₂, h₃, Q, hQ, Or.inr (Or.inr hQs)⟩
-    · obtain ⟨hc, h₂, h₃, h₁, Q, hQ, hQs⟩ := IsSplitBy.cover h
+    · obtain ⟨hc, h₂, h₃, h₁, Q, hQ, hQs⟩ := h.cover
       refine ⟨fun x hx => ?_, h₁, h₂, h₃, Q, hQ, Or.inl hQs⟩
       have := hc hx
       simp only [mem_union] at this ⊢
       tauto
-    · obtain ⟨hc, h₃, h₁, h₂, Q, hQ, hQs⟩ := IsSplitBy.cover h
+    · obtain ⟨hc, h₃, h₁, h₂, Q, hQ, hQs⟩ := h.cover
       refine ⟨fun x hx => ?_, h₁, h₂, h₃, Q, hQ, Or.inr (Or.inl hQs)⟩
       have := hc hx
       simp only [mem_union] at this ⊢

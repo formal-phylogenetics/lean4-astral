@@ -149,16 +149,8 @@ theorem exact_version [Nonempty X] {k : ℕ} (𝒯 : Fin k → Finset (Finset X)
   refine ⟨hex', fun T hT => ⟨(hopt T hT).isBinaryTree, fun T' hT' => ?_⟩⟩
   exact (hopt T hT).le T' hT' (drawsFrom_allBipartitions hT'.isUnrootedTree)
 
-/-- A binary tree displaying all the quartet trees of another binary tree is that tree. -/
-theorem eq_of_forall_displays {T T' : Finset (Finset X)} (hT : IsBinaryTree T)
-    (hT' : IsBinaryTree T') (h : ∀ s, Displays T s → Displays T' s) : T = T' := by
-  have hU := hT.isUnrootedTree
-  have hU' := hT'.isUnrootedTree
-  refine Subset.antisymm (subset_of_forall_displays hU' hU h)
-    (subset_of_forall_displays hU hU' fun s hs => ?_)
-  obtain ⟨r, hr, hdr⟩ := hT.exists_displays s.card_taxa
-  have e := hU'.displays_unique (h r hdr) hs (mem_treesOn.1 hr)
-  rwa [← e]
+@[deprecated (since := "2026-12-14")] alias eq_of_forall_displays :=
+  Phylogenetics.IsBinaryTree.eq_of_forall_displays
 
 /-- If all the gene trees, at least one, are the same binary tree `T`, ASTRAL in default mode returns
 `T`: a check of the definitions, compared in the Challenge. -/
@@ -180,7 +172,7 @@ theorem returns_of_forall_eq {k : ℕ} (hk : 1 ≤ k) (𝒯 : Fin k → Finset (
     unfold geneWeight quartetCount
     simp only [id, h𝒯]
     split_ifs with h <;> simp [h]
-  refine (eq_of_forall_displays hT hO.isBinaryTree fun q hq => ?_).symm
+  refine (hT.eq_of_forall_displays hO.isBinaryTree fun q hq => ?_).symm
   by_contra hq'
   -- `T'` misses a quartet tree of `T`: its score is below that of `T`
   have hlt : score 𝒯 T' < score 𝒯 T := by

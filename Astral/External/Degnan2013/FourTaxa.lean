@@ -32,66 +32,20 @@ open Finset Phylogenetics Real
 
 variable {X : Type*} [Fintype X] [DecidableEq X]
 
+set_option linter.unusedVariables false in
 /-- The sides of the tree with the one nontrivial split `B | Bᶜ`: `B`, `Bᶜ`, and the trivial
 sides. -/
 theorem mem_treeOfClusters_singleton (hX : 2 ≤ Fintype.card X) {B : Finset X}
     (hB : B.Nonempty) (hB' : B ≠ univ) (C : Finset X) :
     C ∈ treeOfClusters {B} ↔ C = B ∨ C = Bᶜ ∨ #C = 1 ∨ #Cᶜ = 1 := by
-  have hsu : ∀ x : X, ({x} : Finset X) ≠ univ := fun x e => by
-    have := congrArg card e
-    rw [card_singleton, card_univ] at this
-    omega
-  have hBc : Bᶜ ≠ univ := fun e => by
-    rw [compl_eq_univ_iff] at e
-    exact hB.ne_empty e
-  have hmem : ∀ D : Finset X, D ≠ univ →
-      (D ∈ insert univ ({B} ∪ univ.image fun x => ({x} : Finset X)) ↔ D = B ∨ #D = 1) := by
-    intro D hD
-    simp only [mem_insert, mem_union, mem_singleton, mem_image, mem_univ, true_and, hD, false_or,
-      card_eq_one]
-    constructor
-    · rintro (h | ⟨x, rfl⟩)
-      · exact Or.inl h
-      · exact Or.inr ⟨x, rfl⟩
-    · rintro (h | ⟨x, rfl⟩)
-      · exact Or.inl h
-      · exact Or.inr ⟨x, rfl⟩
-  unfold treeOfClusters
-  rw [mem_unroot]
-  constructor
-  · rintro (⟨h, hu⟩ | ⟨h, hu⟩)
-    · rcases (hmem C hu).1 h with h | h
-      · exact Or.inl h
-      · exact Or.inr (Or.inr (Or.inl h))
-    · rcases (hmem Cᶜ hu).1 h with h | h
-      · exact Or.inr (Or.inl (by rw [← h, compl_compl]))
-      · exact Or.inr (Or.inr (Or.inr h))
-  · rintro (rfl | rfl | h | h)
-    · exact Or.inl ⟨(hmem C hB').2 (Or.inl rfl), hB'⟩
-    · exact Or.inr ⟨(hmem _ (by rwa [compl_compl])).2 (Or.inl (compl_compl B)),
-        by rwa [compl_compl]⟩
-    · have hu : C ≠ univ := by
-        obtain ⟨x, rfl⟩ := card_eq_one.1 h
-        exact hsu x
-      exact Or.inl ⟨(hmem C hu).2 (Or.inr h), hu⟩
-    · have hu : Cᶜ ≠ univ := by
-        obtain ⟨x, hx⟩ := card_eq_one.1 h
-        rw [hx]
-        exact hsu x
-      exact Or.inr ⟨(hmem _ hu).2 (Or.inr h), hu⟩
+  simp only [mem_treeOfClusters_singleton_iff hX hB', card_eq_one, compl_eq_comm (x := C) (y := B),
+    eq_comm (a := Bᶜ) (b := C)]
 
 /-- The tree with the split `B | Bᶜ` is the tree with the split `Bᶜ | B`. -/
+@[deprecated "use `Phylogenetics.treeOfClusters_compl hX hB' hB`" (since := "2026-12-14")]
 theorem treeOfClusters_compl (hX : 2 ≤ Fintype.card X) {B : Finset X} (hB : B.Nonempty)
-    (hB' : B ≠ univ) : treeOfClusters {Bᶜ} = treeOfClusters {B} := by
-  have hc : Bᶜ.Nonempty := by
-    rw [← ne_empty_iff_nonempty, Ne, compl_eq_empty_iff]
-    exact hB'
-  have hc' : Bᶜ ≠ univ := fun e => by
-    rw [compl_eq_univ_iff] at e
-    exact hB.ne_empty e
-  ext C
-  rw [mem_treeOfClusters_singleton hX hc hc', mem_treeOfClusters_singleton hX hB hB', compl_compl]
-  tauto
+    (hB' : B ≠ univ) : treeOfClusters {Bᶜ} = treeOfClusters {B} :=
+  Phylogenetics.treeOfClusters_compl hX hB' hB
 
 /-- On four taxa, the unrooted topology of a binary species tree is the tree with its nontrivial
 split. -/
@@ -132,7 +86,7 @@ theorem unrootedDist_lt_matching (hX : Fintype.card X = 4) (σ : SpeciesTree X) 
   by_cases h : ∃ B : Finset X, #B = 2 ∧ T = treeOfClusters {B}
   · obtain ⟨B, hB2, rfl⟩ := h
     have hBA : B ≠ A := fun e => hT (by rw [hmatch, e])
-    have hBA' : B ≠ Aᶜ := fun e => hT (by rw [hmatch, e, treeOfClusters_compl (by omega) hne hu])
+    have hBA' : B ≠ Aᶜ := fun e => hT (by rw [hmatch, e, Phylogenetics.treeOfClusters_compl (by omega) hu hne])
     rw [Allman2011.four_unrootedDist_of_ne_of_isBinary hX σ hσ hA hA2 hB2 hBA hBA', hp]
     linarith
   · push Not at h

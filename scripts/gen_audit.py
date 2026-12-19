@@ -2,9 +2,9 @@
 """Generate scripts/Audit.lean from its template, with one `import all` line per module.
 
 The modules are those of this repository (`Astral/` and the Solution in `palomar/`) and of the
-libraries it requires (Phylogenetics, PhyloSpeciesTree, Allman2011, Complexity), whose proofs the
-audit must see too: the module system hides them from a plain `import`. Each library is where
-`lake-manifest.json` puts it: `.lake/packages/<name>`, or its `dir` for a path dependency.
+libraries it requires (Phylogenetics, PhyloSpeciesTree, PhyloAstral, Allman2011, Complexity), whose
+proofs the audit must see too: the module system hides them from a plain `import`. Each library is
+where `lake-manifest.json` puts it: `.lake/packages/<name>`, or its `dir` for a path dependency.
 
 Run from the repository root: python3 scripts/gen_audit.py [--check]
 """
@@ -17,7 +17,8 @@ TEMPLATE = (ROOT / 'scripts' / 'Audit.lean.in').read_text()
 OWN = 'Astral'
 SOLUTIONS = ['Astral.Solution']
 REQUIRED = {'Phylogenetics': 'Phylogenetics', 'PhyloSpeciesTree': 'PhyloSpeciesTree',
-            'Allman2011': 'Allman2011', 'Complexity': 'Complexity'}   # Lake package -> module root
+            'PhyloAstral': 'PhyloAstral', 'Allman2011': 'Allman2011',
+            'Complexity': 'Complexity'}   # Lake package -> module root
 
 
 def package_dir(name):

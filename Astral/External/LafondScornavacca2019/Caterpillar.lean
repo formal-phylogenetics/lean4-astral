@@ -141,25 +141,11 @@ variable {X : Type*} [Fintype X] [DecidableEq X]
 
 /-- The tree of a family of clusters displays a quartet tree exactly when one of the clusters meets
 the four taxa in a cherry. -/
+@[deprecated "use `Phylogenetics.displays_unroot_iff`, with `Displays H s` on the right"
+  (since := "2026-12-14")]
 theorem displays_unroot_iff {H : Finset (Finset X)} {s : QuartetTree X} :
-    Displays (unroot H) s ↔ ∃ D ∈ H, D ∩ s.taxa ∈ s.val := by
-  constructor
-  · rintro ⟨A, hA, hs⟩
-    rcases mem_unroot.1 hA with ⟨hA', -⟩ | ⟨hA', -⟩
-    · exact ⟨A, hA', hs⟩
-    · refine ⟨Aᶜ, hA', ?_⟩
-      have h := s.sdiff_mem hs
-      have e : s.taxa \ (A ∩ s.taxa) = Aᶜ ∩ s.taxa := by
-        ext z
-        simp only [mem_sdiff, mem_inter, mem_compl]
-        tauto
-      rwa [e] at h
-  · rintro ⟨D, hD, hs⟩
-    refine ⟨D, mem_unroot.2 (Or.inl ⟨hD, ?_⟩), hs⟩
-    rintro rfl
-    have h := s.card_of_mem hs
-    rw [univ_inter, s.card_taxa] at h
-    omega
+    Displays (unroot H) s ↔ ∃ D ∈ H, D ∩ s.taxa ∈ s.val :=
+  Phylogenetics.displays_unroot_iff
 
 omit [Fintype X] in
 /-- A set meets four distinct taxa `a, b, c, d` in `{a, b}` exactly when it holds `a`, `b` and
@@ -337,7 +323,7 @@ theorem mem_left_filter {pos : Fin n → ℕ} {b : Leaf n N} {k : ℕ} :
 quartet tree `wx|yz` exactly when `x` comes before `y`. -/
 theorem displays_wzq_iff {pos : Fin n → ℕ} (i j : Fin N) {x y : Fin n} (hxy : x ≠ y) :
     Displays (tree pos) (wzq i j x y hxy) ↔ pos x < pos y := by
-  rw [tree, displays_unroot_iff, wzq]
+  rw [tree, Phylogenetics.displays_unroot_iff, Displays, wzq]
   simp_rw [inter_mem_quartetTree_iff (card_wzq i j hxy)]
   constructor
   · rintro ⟨D, hD, ⟨hw, hx, hy, hz⟩ | ⟨hy, hz, hw, hx⟩⟩
@@ -393,7 +379,7 @@ caterpillar or by none: the order of the elements does not matter. -/
 theorem displays_tree_of_two_le {pos pos' : Fin n → ℕ} {s : QuartetTree (Leaf n N)}
     (hs : 2 ≤ #(s.taxa ∩ wSet) ∨ 2 ≤ #(s.taxa ∩ zSet)) (h : Displays (tree pos) s) :
     Displays (tree pos') s := by
-  rw [tree, displays_unroot_iff] at h ⊢
+  rw [tree, Phylogenetics.displays_unroot_iff, Displays] at h ⊢
   obtain ⟨D, hD, hDs⟩ := h
   rcases mem_hier.1 hD with rfl | hD | hD
   · exact ⟨univ, mem_hier.2 (Or.inl rfl), hDs⟩
@@ -486,7 +472,7 @@ theorem eq_wzq_of_displays {pos : Fin n → ℕ} {s : QuartetTree (Leaf n N)}
   obtain ⟨z, hzq⟩ := card_eq_one.1 hz
   have hwm : w ∈ s.taxa ∩ wSet := hwq ▸ mem_singleton_self w
   have hzm : z ∈ s.taxa ∩ zSet := hzq ▸ mem_singleton_self z
-  rw [tree, displays_unroot_iff] at h
+  rw [tree, Phylogenetics.displays_unroot_iff, Displays] at h
   obtain ⟨D, hD, hDs⟩ := h
   have h2 := s.card_of_mem hDs
   rcases mem_hier.1 hD with rfl | hD | hD

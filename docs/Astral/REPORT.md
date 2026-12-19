@@ -57,8 +57,8 @@ Status of the formalization:
 
 | Result | Where the paper uses it | Source | Theorem in `External/` | Argument |
 | --- | --- | --- | --- | --- |
-| No anomalous unrooted gene tree on four taxa: for a binary species tree on four taxa, the matching unrooted gene tree is strictly more probable than every other unrooted topology | Proof of Theorem 2, "Unrooted quartet trees do not have anomaly zones (Degnan, 2013)" | J. H. Degnan, Syst. Biol. 62 (2013) 574-590 | [`External.Degnan2013.unrootedDist_lt_matching`](../../Astral/External/Degnan2013/FourTaxa.lean#L117) | The argument of Allman, Degnan, Rhodes 2011, Section 4.1: the four-taxon unrooted probabilities `1 - (2/3)e^{-t}` against `(1/3)e^{-t}`, from lean4-allman2011. Degnan derives the fact from the most probable rooted gene tree (p. 574), which alone does not compare unrooted probabilities |
-| Marginalization: the gene trees restricted to a set of taxa follow the multispecies coalescent on the restricted species tree | Proof of Theorem 2, implicitly: Degnan's statement is applied to each set of four species | E. S. Allman, J. H. Degnan, J. A. Rhodes, J. Math. Biol. 62 (2011) 833-862, Lemma 5 | [`External.Allman2011.lemma5`](../../Astral/External/Allman2011/Lemma5.lean#L27) | The source's argument, in lean4-allman2011 ([`Allman2011.lemma5`](https://github.com/formal-phylogenetics/lean4-allman2011/blob/23a7a2c97e4ed486efd8b64a05c6a9097352b8ef/Allman2011/Identifiability/Lemma5.lean#L56)) |
+| No anomalous unrooted gene tree on four taxa: for a binary species tree on four taxa, the matching unrooted gene tree is strictly more probable than every other unrooted topology | Proof of Theorem 2, "Unrooted quartet trees do not have anomaly zones (Degnan, 2013)" | J. H. Degnan, Syst. Biol. 62 (2013) 574-590 | [`External.Degnan2013.unrootedDist_lt_matching`](../../Astral/External/Degnan2013/FourTaxa.lean#L71) | The argument of Allman, Degnan, Rhodes 2011, Section 4.1: the four-taxon unrooted probabilities `1 - (2/3)e^{-t}` against `(1/3)e^{-t}`, from lean4-allman2011. Degnan derives the fact from the most probable rooted gene tree (p. 574), which alone does not compare unrooted probabilities |
+| Marginalization: the gene trees restricted to a set of taxa follow the multispecies coalescent on the restricted species tree | Proof of Theorem 2, implicitly: Degnan's statement is applied to each set of four species | E. S. Allman, J. H. Degnan, J. A. Rhodes, J. Math. Biol. 62 (2011) 833-862, Lemma 5 | [`External.Allman2011.lemma5`](../../Astral/External/Allman2011/Lemma5.lean#L27) | The source's argument, in lean4-allman2011 ([`Allman2011.lemma5`](https://github.com/formal-phylogenetics/lean4-allman2011/blob/8341cf2f2d091844533c8b948ea62e132c064640/Allman2011/Identifiability/Lemma5.lean#L56)) |
 | A linear ordering satisfies a triple `(a, b, c)` of distinct elements if and only if exactly two of `a < b`, `b < c`, `c < a` hold in it | The reduction below | M. Lafond, C. Scornavacca, Theor. Comput. Sci. 769 (2019) 1-17, Lemma 1 | [`External.LafondScornavacca2019.isCyclic_iff`](../../Astral/External/LafondScornavacca2019/Construction.lean#L38) | The source's case check |
 | The reduction from Cyclic Ordering: an instance with `m` triples on `n` elements is satisfiable exactly when some binary tree shares at least `K_wz + K_out + 4m\|W\|\|Z\|` quartet trees, with multiplicity, with the six augmented caterpillars of each triple | Section 2, the NP-hardness of the problem, which the paper cites from Jiang et al. 2001 (E1); stated for the paper's score in [`Astral.cyclicOrdering_iff`](../../Astral/Approach/Hardness.lean#L62) | Lafond, Scornavacca 2019, the correctness of the reduction in the proof of Theorem 1 | [`External.LafondScornavacca2019.reduction`](../../Astral/External/LafondScornavacca2019/Reduction.lean#L200) | The source's construction and counts, with rooted caterpillars of `N > 6mn⁴` leaves for `W` and `Z`. For the converse, in place of the source's Lemma 3 (every optimal tree is a `(W, Z)`-augmented caterpillar), the relation `wx\|yz` of any tree is a strict partial order, whose linear extensions, one for each pair of leaves `w`, `z`, play the role of the source's ordering (Section 11) |
 | The construction of the reduction "can be carried out in polynomial time" | The NP-hardness of the problem, through the reduction | Lafond, Scornavacca 2019, proof of Theorem 1 | [`External.LafondScornavacca2019.computableInPolyTime_toInstance`](../../Astral/External/LafondScornavacca2019/PolyTime.lean#L245) | The construction computed on lists of natural numbers, with the elements renamed below `3m` and the source's threshold, defined through the count `\|B(T)\|`, in closed form ([`External.LafondScornavacca2019.bCount_eq`](../../Astral/External/LafondScornavacca2019/Threshold.lean#L92)), certified with the polynomial-time combinators of the CSLib frontier library; the source gives no argument |
@@ -68,10 +68,10 @@ Status of the formalization:
 
 | Fact | Where | In the formalization |
 | --- | --- | --- |
-| The strong law of large numbers | Theorem 2: frequencies of gene tree topologies converge to their probabilities | `ProbabilityTheory.strong_law_ae_real` (Mathlib), in [`Astral.ae_tendsto_freq`](../../Astral/Approach/Theorem2.lean#L45) |
-| A binary tree is determined by its quartet trees | Theorem 2: the maximum of the score is unique | [`Phylogenetics.subset_of_forall_displays`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/Tree/Splits.lean#L1074) (lean4-phylogenetics), in [`Astral.eq_of_forall_displays`](../../Astral/Approach/Theorem1.lean#L153) |
-| The species tree's topology has positive probability as a gene tree | Theorem 2, default mode | [`Phylogenetics.geneTreeDist_pos`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/NMSC/Basic.lean#L75) (lean4-phylogenetics), in [`Astral.pos_prob_matching`](../../Astral/Approach/Theorem2.lean#L222) |
-| The multispecies coalescent defines a probability distribution on gene trees | Theorem 2 | [`Allman2011.rootedDist_nonneg`](https://github.com/formal-phylogenetics/lean4-allman2011/blob/23a7a2c97e4ed486efd8b64a05c6a9097352b8ef/Allman2011/Model.lean#L43), [`Allman2011.rootedDist_sum`](https://github.com/formal-phylogenetics/lean4-allman2011/blob/23a7a2c97e4ed486efd8b64a05c6a9097352b8ef/Allman2011/Model.lean#L49), [`Allman2011.unrootedDist_nonneg`](https://github.com/formal-phylogenetics/lean4-allman2011/blob/23a7a2c97e4ed486efd8b64a05c6a9097352b8ef/Allman2011/Model.lean#L55) (lean4-allman2011) |
+| The strong law of large numbers | Theorem 2: frequencies of gene tree topologies converge to their probabilities | `ProbabilityTheory.strong_law_ae_real` (Mathlib), in [`Astral.ae_tendsto_freq`](../../Astral/Approach/Theorem2.lean#L47) |
+| A binary tree is determined by its quartet trees | Theorem 2: the maximum of the score is unique | [`Phylogenetics.IsBinaryTree.eq_of_forall_displays`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/Tree/Splits.lean#L1094) (lean4-phylogenetics), in [`PhyloAstral.quartetSupport_lt_of_dominates`](https://github.com/formal-phylogenetics/lean4-phylo-astral/blob/9f4fce8967142ce568d8c8abc0f677708145a2fe/PhyloAstral/Dominance.lean#L56) (lean4-phylo-astral) |
+| The species tree's topology has positive probability as a gene tree | Theorem 2, default mode | [`Phylogenetics.geneTreeDist_pos`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/NMSC/Basic.lean#L75) (lean4-phylogenetics), in [`Astral.pos_prob_matching`](../../Astral/Approach/Theorem2.lean#L190) |
+| The multispecies coalescent defines a probability distribution on gene trees | Theorem 2 | [`Allman2011.rootedDist_nonneg`](https://github.com/formal-phylogenetics/lean4-allman2011/blob/8341cf2f2d091844533c8b948ea62e132c064640/Allman2011/Model.lean#L43), [`Allman2011.rootedDist_sum`](https://github.com/formal-phylogenetics/lean4-allman2011/blob/8341cf2f2d091844533c8b948ea62e132c064640/Allman2011/Model.lean#L49), [`Allman2011.unrootedDist_nonneg`](https://github.com/formal-phylogenetics/lean4-allman2011/blob/8341cf2f2d091844533c8b948ea62e132c064640/Allman2011/Model.lean#L55) (lean4-allman2011) |
 | Independent copies of a random gene tree exist | Theorem 2's model ([`Astral.IsMSCSample`](../../Astral/Approach/Coalescent.lean#L47)) | `MeasureTheory.Measure.infinitePi` (Mathlib), in [`Astral.exists_isMSCSample`](../../Astral/Approach/Coalescent.lean#L60) |
 
 ### Does the paper use each cited result correctly?
@@ -126,7 +126,7 @@ not, so `W(N) = 2`. Its only node of degree three is `({a}|{b}|{c, d, e})`, and
 the gene trees, whatever their shape.
 
 In the formalization, [`Astral.theorem1`](../../Astral/Approach/Theorem1.lean#L38) takes any list of gene trees; the weight formula
-([`Astral.supp_W`](../../Astral/Approach/Weights.lean#L749)) and the running times ([`Astral.supp_theorem1`](../../Astral/Approach/RunningTime.lean#L158)) take binary gene trees.
+([`Astral.supp_W`](../../Astral/Approach/Weights.lean#L730)) and the running times ([`Astral.supp_theorem1`](../../Astral/Approach/RunningTime.lean#L158)) take binary gene trees.
 
 ### E3. Section 2, the output of MQSST: "tree `T` on species set `S` that draws its bipartitions from `X`"
 
@@ -146,10 +146,10 @@ Read literally, both sentences count each quartet tree of a gene tree once at ea
 it maps to (Lemma 1), so twice. The supplement's formula
 `QI(M, M') = Σ F(n_{1σ(1)}, n_{2σ(2)}, n_{3σ(3)})`, over the six bijections `σ`, counts something
 else: the quartet trees that map to both with the same pair of leaves inside one side of each
-([`Astral.qi_eq_card`](../../Astral/Approach/Weights.lean#L600)). For the two nodes `({a, b}|{c}|{d})` and `({a}|{b}|{c, d})` of the tree `ab|cd`,
-the quartet tree `ab|cd` maps to both, and `QI` is 0 ([`Astral.qi_ne_card_anchoredAt_both`](../../Astral/Approach/Weights.lean#L638)). With the
+([`Astral.qi_eq_card`](../../Astral/Approach/Weights.lean#L581)). For the two nodes `({a, b}|{c}|{d})` and `({a}|{b}|{c, d})` of the tree `ab|cd`,
+the quartet tree `ab|cd` maps to both, and `QI` is 0 ([`Astral.qi_ne_card_anchoredAt_both`](../../Astral/Approach/Weights.lean#L619)). With the
 formula, each quartet tree is counted at exactly one of its two nodes, and the weight formula
-`W(N) = Σ_g Σ_{M ∈ Tri(g)} QI(N, M)` holds ([`Astral.supp_W`](../../Astral/Approach/Weights.lean#L749), for binary gene trees: E2). The
+`W(N) = Σ_g Σ_{M ∈ Tri(g)} QI(N, M)` holds ([`Astral.supp_W`](../../Astral/Approach/Weights.lean#L730), for binary gene trees: E2). The
 descriptions are wrong; the formulas are right.
 
 ### E5. Theorem 1: "ASTRAL finds an optimal solution to MQSST"
@@ -164,8 +164,8 @@ proves that ASTRAL then returns a tree.
 ### E6. Theorem 2: "ASTRAL is a statistically consistent estimator of the species tree topology"
 
 ASTRAL returns binary trees, so it cannot estimate a species tree with a polytomy: the theorem needs
-a binary species tree. The formalization assumes it (`σ.IsBinary` in [`Astral.theorem2_exact`](../../Astral/Approach/Theorem2.lean#L332) and
-[`Astral.theorem2_default`](../../Astral/Approach/Theorem2.lean#L356)).
+a binary species tree. The formalization assumes it (`σ.IsBinary` in [`Astral.theorem2_exact`](../../Astral/Approach/Theorem2.lean#L300) and
+[`Astral.theorem2_default`](../../Astral/Approach/Theorem2.lean#L324)).
 
 ### E7. Proof of Theorem 2, "for every quartet `q` and every possible tree `T`, `w_T(q, T*) ≥ w_T(q, T)` with high probability. By extension, ... the score `C_T(T)` attains its (unique) maximum value when `T = T*` with high probability"
 
@@ -174,8 +174,9 @@ has higher probability than either alternative, "and hence appear[s] with greate
 then passes to weak inequalities, which give only that `T*` attains the maximum, and asserts
 uniqueness without the step that gives it: any binary tree `T ≠ T*` misses a quartet tree of `T*`, and
 loses a strictly positive amount there. The result holds. The formalization proves the strict margin
-([`Astral.ae_eventually_margin`](../../Astral/Approach/Theorem2.lean#L153)) and the unique maximum from it, through the fact that a binary tree is
-determined by its quartet trees ([`Astral.score_lt_of_margin`](../../Astral/Approach/Theorem2.lean#L179), [`Astral.unique_max`](../../Astral/Approach/Theorem2.lean#L297)).
+([`Astral.ae_eventually_margin`](../../Astral/Approach/Theorem2.lean#L155)) and the unique maximum from it, through the fact that a binary tree is
+determined by its quartet trees ([`Astral.score_lt_of_margin`](../../Astral/Approach/Theorem2.lean#L182), the dominance argument of lean4-phylo-astral,
+[`PhyloAstral.quartetSupport_lt_of_dominates`](https://github.com/formal-phylogenetics/lean4-phylo-astral/blob/9f4fce8967142ce568d8c8abc0f677708145a2fe/PhyloAstral/Dominance.lean#L56), for the weights of the gene trees; [`Astral.unique_max`](../../Astral/Approach/Theorem2.lean#L265)).
 
 ### E8. Section 2, the median tree: "we would seek a species tree that has a minimum total distance to the input gene trees, where the distance is the number of quartet trees that it violates. Then, Theorem 2 asserts that the median tree (under this definition) is a statistically consistent estimator of the species tree"
 
@@ -203,8 +204,8 @@ The definition maximizes over all rooted binary trees on `A`, while the recursio
 whose clusters lie in `X*`. With `C` as defined, the sentence of page 5 is false when `X` does not hold
 every bipartition: in the instance of E3, the gene tree is itself a binary tree with score 5, so
 `C(S) = 10`, while the best score of a binary tree drawing from `X` is 1. What the recursion computes is
-the maximum over the trees with clusters in `X*` ([`Astral.astralValue_eq_sup_nodeCount`](../../Astral/Approach/Recursion.lean#L655)), and for it
-the sentence holds ([`Astral.mqsst_score_eq_half`](../../Astral/Approach/Recursion.lean#L788)). With `X` all bipartitions, the two definitions
+the maximum over the trees with clusters in `X*` ([`Astral.astralValue_eq_sup_nodeCount`](../../Astral/Approach/Recursion.lean#L641)), and for it
+the sentence holds ([`Astral.mqsst_score_eq_half`](../../Astral/Approach/Recursion.lean#L774)). With `X` all bipartitions, the two definitions
 agree.
 
 ### E11. Supplement, page 4, the displayed recursion, and page 5, "`C(S) = max_{S' ⊂ S} [C(S') + C(S - S')]`"
@@ -242,9 +243,9 @@ of each step and proves the bounds for `k ≥ 1` ([`Astral.supp_theorem1`](../..
 
 | Where | Missing hypothesis | Counterexample without it | In the formalization |
 | --- | --- | --- | --- |
-| Section 2 and supplement, the weight formula (E2) | The gene trees are binary | The gene tree `ab\|cde` on five species and `N = ({a, b}\|{c}\|{d, e})`: `W(N) = 2`, the formula gives 0 | [`IsBinaryTree`](../../palomar/Astral/Challenge.lean#L207) for the gene trees in [`Astral.supp_W`](../../Astral/Approach/Weights.lean#L749) and the running times |
+| Section 2 and supplement, the weight formula (E2) | The gene trees are binary | The gene tree `ab\|cde` on five species and `N = ({a, b}\|{c}\|{d, e})`: `W(N) = 2`, the formula gives 0 | [`IsBinaryTree`](../../palomar/Astral/Challenge.lean#L207) for the gene trees in [`Astral.supp_W`](../../Astral/Approach/Weights.lean#L730) and the running times |
 | Theorem 1 (E5) | Some binary tree draws its bipartitions from `X` | `X` holding only the trivial bipartitions of four species | `hfeas` in [`Astral.theorem1`](../../Astral/Approach/Theorem1.lean#L38) |
-| Theorem 2 (E6) | The species tree is binary | Any species tree with a polytomy: ASTRAL returns binary trees | `σ.IsBinary` in [`Astral.theorem2_exact`](../../Astral/Approach/Theorem2.lean#L332), [`Astral.theorem2_default`](../../Astral/Approach/Theorem2.lean#L356) and [`Astral.median_consistent`](../../Astral/Approach/Median.lean#L103) |
+| Theorem 2 (E6) | The species tree is binary | Any species tree with a polytomy: ASTRAL returns binary trees | `σ.IsBinary` in [`Astral.theorem2_exact`](../../Astral/Approach/Theorem2.lean#L300), [`Astral.theorem2_default`](../../Astral/Approach/Theorem2.lean#L324) and [`Astral.median_consistent`](../../Astral/Approach/Median.lean#L103) |
 | The median tree (E8) | The median tree is binary | Over all trees, the tree with no nontrivial split has distance 0 | Binary trees in [`Astral.median_iff`](../../Astral/Approach/Median.lean#L55) and [`Astral.median_consistent`](../../Astral/Approach/Median.lean#L103) |
 | Supplement, Theorem 1 (E12) | At least one gene tree | No gene tree: the first step still takes `O(nx²)` time | `1 ≤ k` in [`Astral.supp_theorem1`](../../Astral/Approach/RunningTime.lean#L158) and the running times |
 
@@ -254,8 +255,8 @@ of each step and proves the bounds for `k ≥ 1` ([`Astral.supp_theorem1`](../..
 | --- | --- | --- |
 | Supplement, Lemma 1 | The tree is binary: the statement holds for every unrooted tree that induces the quartet tree, at its nodes of degree three or more | [`Astral.lemma1`](../../Astral/Approach/Tripartitions.lean#L168) takes an unrooted tree |
 | The number `F(a, b, c)` of quartet trees at a node | The tree is binary: the count holds at any node with three sides | [`Astral.node_count`](../../Astral/Approach/Tripartitions.lean#L457) takes any family of which `{A, B, C}` is a vertex partition |
-| Supplement, `QI(M, M')` | `M` is a tripartition of the species: three pairwise disjoint sets suffice | [`Astral.qi_eq_card`](../../Astral/Approach/Weights.lean#L600) |
-| Supplement, `W(N) = Σ_g Σ_M QI(N, M)` | `N` is a tripartition of the species: three pairwise disjoint sets suffice | [`Astral.supp_W`](../../Astral/Approach/Weights.lean#L749) |
+| Supplement, `QI(M, M')` | `M` is a tripartition of the species: three pairwise disjoint sets suffice | [`Astral.qi_eq_card`](../../Astral/Approach/Weights.lean#L581) |
+| Supplement, `W(N) = Σ_g Σ_M QI(N, M)` | `N` is a tripartition of the species: three pairwise disjoint sets suffice | [`Astral.supp_W`](../../Astral/Approach/Weights.lean#L730) |
 
 ## 6. How the formalization reads the paper
 
@@ -275,7 +276,7 @@ of each step and proves the bounds for `k ≥ 1` ([`Astral.supp_theorem1`](../..
   ([`Astral.allBipartitions`](../../Astral/Approach/MQSST.lean#L77)).
 - The recursion is that of lean4-phylogenetics ([`Phylogenetics.astralValue`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/Tree/AstralDP.lean#L1023)), with values in
   `WithBot ℝ`: `⊥` for a set with no binary tree with clusters in `X*`. Its term at `A = S` is
-  `W(A'|S - A'|∅)`, which is 0 by the definition of `W` ([`Astral.astralValue_univ`](../../Astral/Approach/Recursion.lean#L710)), the
+  `W(A'|S - A'|∅)`, which is 0 by the definition of `W` ([`Astral.astralValue_univ`](../../Astral/Approach/Recursion.lean#L696)), the
   supplement's convention for the root. Backtracking is any rule for breaking ties
   ([`Phylogenetics.IsTraceback`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/Tree/AstralDP.lean#L1056)): a tree that ASTRAL can return ([`Astral.IsAstralOutput`](../../Astral/Approach/MQSST.lean#L83)) is the
   unrooted tree of one of them. "ASTRAL returns `T`" ([`Astral.Returns`](../../Astral/Approach/MQSST.lean#L89)) means that it returns a tree
@@ -284,7 +285,7 @@ of each step and proves the bounds for `k ≥ 1` ([`Astral.supp_theorem1`](../..
   ([`Phylogenetics.IsBinaryClusterTree`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/Tree/AstralDP.lean#L597)). Its nodes are its clusters, with the tripartition formed by
   their two children and the rest of the species. The non-root nodes of a binary rooted tree on all
   the species are the nodes of its unrooted tree, with the same tripartitions
-  ([`Astral.card_filter_isAnchorOf_erase`](../../Astral/Approach/Recursion.lean#L343)), which carries Lemma 1 to the rooted trees of the dynamic
+  ([`Astral.card_filter_isAnchorOf_erase`](../../Astral/Approach/Recursion.lean#L329)), which carries Lemma 1 to the rooted trees of the dynamic
   program.
 - Running times are counts of the operations that the supplement charges, read from what each of
   its three steps enumerates ([`Astral.astralOperations`](../../Astral/Approach/RunningTime.lean#L66)), with no machine model. Each allowed
@@ -295,8 +296,8 @@ of each step and proves the bounds for `k ≥ 1` ([`Astral.supp_theorem1`](../..
   rooted gene trees, mutually independent, each with that law ([`Astral.IsMSCSample`](../../Astral/Approach/Coalescent.lean#L47)); such sequences
   exist ([`Astral.exists_isMSCSample`](../../Astral/Approach/Coalescent.lean#L60)). ASTRAL's input is the unrooted topologies of the first `k`
   ([`Astral.geneTrees`](../../Astral/Approach/Coalescent.lean#L93)). "Statistically consistent" is read as: the probability that ASTRAL returns
-  the unrooted species tree tends to one as `k` grows ([`Astral.theorem2_exact`](../../Astral/Approach/Theorem2.lean#L332),
-  [`Astral.theorem2_default`](../../Astral/Approach/Theorem2.lean#L356)). The intermediate claims are proved in their almost sure form: almost
+  the unrooted species tree tends to one as `k` grows ([`Astral.theorem2_exact`](../../Astral/Approach/Theorem2.lean#L300),
+  [`Astral.theorem2_default`](../../Astral/Approach/Theorem2.lean#L324)). The intermediate claims are proved in their almost sure form: almost
   surely, for all large `k`.
 - The median tree problem (Section 2) is read over binary trees (E8), with the distance from a tree to
   a gene tree the number of quartet trees of the gene tree that the tree violates
@@ -321,23 +322,23 @@ is easy to show"), the formal proof supplies one along the paper's lines:
   to `y₁` is proved from the side of the tree that separates the two cherries; `u ≠ v` because `v`
   separates `y₁` from `y₂` and `u` does not.
 - `m(q, T_A)` is "either 1 or 2": at most 2 by Lemma 1 on a binary tree on all the species that
-  contains `T_A` ([`Astral.exists_binary_extension`](../../Astral/Approach/Recursion.lean#L103)), at least 1 at the least cluster of `T_A` that
+  contains `T_A` ([`Astral.exists_binary_extension`](../../Astral/Approach/Recursion.lean#L89)), at least 1 at the least cluster of `T_A` that
   holds two leaves of `q`.
 - Theorem 2, default mode: the species tree's topology has positive probability as a gene tree, so
   some gene tree has it with high probability.
 - The total support at a split ("Note that this total support is obtained by `C(A') + C(A - A') +
   W(...)`"): the weight of a tree is the sum of the weights of the tripartitions of its nodes, and
-  the root's are those of the two children's trees plus its own ([`Astral.total_support`](../../Astral/Approach/Recursion.lean#L637)).
+  the root's are those of the two children's trees plus its own ([`Astral.total_support`](../../Astral/Approach/Recursion.lean#L623)).
 - The formula for `QI` ("note that") and the weight formula: proved by counting, at the one node of
   each gene tree where a quartet tree has its cherry split across two parts of `N`, by Lemma 1
-  ([`Astral.qi_eq_card`](../../Astral/Approach/Weights.lean#L600), [`Astral.supp_W`](../../Astral/Approach/Weights.lean#L749)).
+  ([`Astral.qi_eq_card`](../../Astral/Approach/Weights.lean#L581), [`Astral.supp_W`](../../Astral/Approach/Weights.lean#L730)).
 
 The route check ([`scripts/route_check.py`](../../scripts/route_check.py)) records two differences from the routes of the paper's
 proofs, in [`docs/Astral/route_differences.tsv`](route_differences.tsv):
 
 | Result | The paper | The formalization | Why |
 | --- | --- | --- | --- |
-| Supplement, "the best MQSST score is half of `C(S)`" | Uses that `C(S)` is, by definition, the largest total support of a rooted tree on `S` | Uses [`Astral.astralValue_eq_sup_nodeCount`](../../Astral/Approach/Recursion.lean#L655) (`C-meaning`), which proves it | `C` is the recursion in the formalization, the maximum in the supplement |
+| Supplement, "the best MQSST score is half of `C(S)`" | Uses that `C(S)` is, by definition, the largest total support of a rooted tree on `S` | Uses [`Astral.astralValue_eq_sup_nodeCount`](../../Astral/Approach/Recursion.lean#L641) (`C-meaning`), which proves it | `C` is the recursion in the formalization, the maximum in the supplement |
 | Proof of Theorem 2, the quartet trees of the species tree are the most probable | Applies Degnan 2013 to each set of four species | Uses the marginalization of the coalescent ([`External.Allman2011.lemma5`](../../Astral/External/Allman2011/Lemma5.lean#L27)) | The paper leaves it implicit |
 
 ## 8. What each result depends on
@@ -354,29 +355,29 @@ Generated from [`scripts/Audit.lean`](../../scripts/Audit.lean).
 | Supp. mapped | [`Astral.isMappedByLeafSet_iff_nonempty`](../../Astral/Approach/Tripartitions.lean#L483) | – |
 | Supp. mapped, nodes | [`Astral.isMappedByLeafSet_iff`](../../Astral/Approach/Tripartitions.lean#L546) | – |
 | Supp. mapped, counterex. | [`Astral.isMappedByLeafSet_not_isAnchoredAt`](../../Astral/Approach/Tripartitions.lean#L653) | – |
-| C-meaning | [`Astral.nodeCount_spec`](../../Astral/Approach/Recursion.lean#L507) | – |
-| C-meaning, value | [`Astral.astralValue_eq_sup_nodeCount`](../../Astral/Approach/Recursion.lean#L655) | – |
-| Supp. total support | [`Astral.total_support`](../../Astral/Approach/Recursion.lean#L637) | – |
-| Supp. root | [`Astral.astralValue_univ`](../../Astral/Approach/Recursion.lean#L710) | – |
-| Final score | [`Astral.final_score`](../../Astral/Approach/Recursion.lean#L730) | – |
-| Supp. half | [`Astral.mqsst_score_eq_half`](../../Astral/Approach/Recursion.lean#L788) | – |
-| Supp. QI | [`Astral.qi_eq_card`](../../Astral/Approach/Weights.lean#L600) | – |
-| Supp. QI, counterex. | [`Astral.qi_ne_card_anchoredAt_both`](../../Astral/Approach/Weights.lean#L638) | – |
-| Supp. W | [`Astral.supp_W`](../../Astral/Approach/Weights.lean#L749) | – |
+| C-meaning | [`Astral.nodeCount_spec`](../../Astral/Approach/Recursion.lean#L493) | – |
+| C-meaning, value | [`Astral.astralValue_eq_sup_nodeCount`](../../Astral/Approach/Recursion.lean#L641) | – |
+| Supp. total support | [`Astral.total_support`](../../Astral/Approach/Recursion.lean#L623) | – |
+| Supp. root | [`Astral.astralValue_univ`](../../Astral/Approach/Recursion.lean#L696) | – |
+| Final score | [`Astral.final_score`](../../Astral/Approach/Recursion.lean#L716) | – |
+| Supp. half | [`Astral.mqsst_score_eq_half`](../../Astral/Approach/Recursion.lean#L774) | – |
+| Supp. QI | [`Astral.qi_eq_card`](../../Astral/Approach/Weights.lean#L581) | – |
+| Supp. QI, counterex. | [`Astral.qi_ne_card_anchoredAt_both`](../../Astral/Approach/Weights.lean#L619) | – |
+| Supp. W | [`Astral.supp_W`](../../Astral/Approach/Weights.lean#L730) | – |
 | Thm 1 | [`Astral.theorem1`](../../Astral/Approach/Theorem1.lean#L38) | – |
 | Exact version | [`Astral.exact_version`](../../Astral/Approach/Theorem1.lean#L137) | – |
 | Supp. Thm 1 | [`Astral.supp_theorem1`](../../Astral/Approach/RunningTime.lean#L158) | – |
 | Supp. Cor 1 | [`Astral.supp_corollary1`](../../Astral/Approach/RunningTime.lean#L252) | – |
 | Thm 1, time | [`Astral.theorem1_time`](../../Astral/Approach/RunningTime.lean#L277) | – |
 | Thm 1, default | [`Astral.theorem1_default`](../../Astral/Approach/RunningTime.lean#L285) | – |
-| Thm 2, quartets | [`Astral.quartet_prob_lt`](../../Astral/Approach/Coalescent.lean#L288) | [`External.Degnan2013.unrootedDist_lt_matching`](../../Astral/External/Degnan2013/FourTaxa.lean#L117), [`External.Allman2011.lemma5`](../../Astral/External/Allman2011/Lemma5.lean#L27) |
-| Thm 2, unique max | [`Astral.unique_max`](../../Astral/Approach/Theorem2.lean#L297) | [`External.Degnan2013.unrootedDist_lt_matching`](../../Astral/External/Degnan2013/FourTaxa.lean#L117), [`External.Allman2011.lemma5`](../../Astral/External/Allman2011/Lemma5.lean#L27) |
-| Thm 2, gene tree | [`Astral.gene_tree_eq`](../../Astral/Approach/Theorem2.lean#L316) | – |
-| Thm 2, exact | [`Astral.theorem2_exact`](../../Astral/Approach/Theorem2.lean#L332) | [`External.Degnan2013.unrootedDist_lt_matching`](../../Astral/External/Degnan2013/FourTaxa.lean#L117), [`External.Allman2011.lemma5`](../../Astral/External/Allman2011/Lemma5.lean#L27) |
-| Thm 2, default | [`Astral.theorem2_default`](../../Astral/Approach/Theorem2.lean#L356) | [`External.Degnan2013.unrootedDist_lt_matching`](../../Astral/External/Degnan2013/FourTaxa.lean#L117), [`External.Allman2011.lemma5`](../../Astral/External/Allman2011/Lemma5.lean#L27) |
-| Thm 2, note | [`Astral.thm2_note`](../../Astral/Approach/Theorem2.lean#L397) | – |
+| Thm 2, quartets | [`Astral.quartet_prob_lt`](../../Astral/Approach/Coalescent.lean#L288) | [`External.Degnan2013.unrootedDist_lt_matching`](../../Astral/External/Degnan2013/FourTaxa.lean#L71), [`External.Allman2011.lemma5`](../../Astral/External/Allman2011/Lemma5.lean#L27) |
+| Thm 2, unique max | [`Astral.unique_max`](../../Astral/Approach/Theorem2.lean#L265) | [`External.Degnan2013.unrootedDist_lt_matching`](../../Astral/External/Degnan2013/FourTaxa.lean#L71), [`External.Allman2011.lemma5`](../../Astral/External/Allman2011/Lemma5.lean#L27) |
+| Thm 2, gene tree | [`Astral.gene_tree_eq`](../../Astral/Approach/Theorem2.lean#L284) | – |
+| Thm 2, exact | [`Astral.theorem2_exact`](../../Astral/Approach/Theorem2.lean#L300) | [`External.Degnan2013.unrootedDist_lt_matching`](../../Astral/External/Degnan2013/FourTaxa.lean#L71), [`External.Allman2011.lemma5`](../../Astral/External/Allman2011/Lemma5.lean#L27) |
+| Thm 2, default | [`Astral.theorem2_default`](../../Astral/Approach/Theorem2.lean#L324) | [`External.Degnan2013.unrootedDist_lt_matching`](../../Astral/External/Degnan2013/FourTaxa.lean#L71), [`External.Allman2011.lemma5`](../../Astral/External/Allman2011/Lemma5.lean#L27) |
+| Thm 2, note | [`Astral.thm2_note`](../../Astral/Approach/Theorem2.lean#L365) | – |
 | Median | [`Astral.median_iff`](../../Astral/Approach/Median.lean#L55) | – |
-| Median, consistent | [`Astral.median_consistent`](../../Astral/Approach/Median.lean#L103) | [`External.Degnan2013.unrootedDist_lt_matching`](../../Astral/External/Degnan2013/FourTaxa.lean#L117), [`External.Allman2011.lemma5`](../../Astral/External/Allman2011/Lemma5.lean#L27) |
+| Median, consistent | [`Astral.median_consistent`](../../Astral/Approach/Median.lean#L103) | [`External.Degnan2013.unrootedDist_lt_matching`](../../Astral/External/Degnan2013/FourTaxa.lean#L71), [`External.Allman2011.lemma5`](../../Astral/External/Allman2011/Lemma5.lean#L27) |
 
 Every proof uses the results that the paper's proof cites ([`docs/Astral/paper_routes.tsv`](paper_routes.tsv), written
 from the text, since the paper has no TeX source), except the differences recorded in
@@ -558,7 +559,7 @@ Neither builds on the paper, nor the paper on them; neither solves MQSST exactly
   all inputs, as the median tree may need.
 - The default mode with fewer gene trees. Theorem 2's argument for the default mode waits for a gene
   tree equal to the species tree, whose probability decreases quickly with the number of species;
-  the paper's own remark, [`Astral.thm2_note`](../../Astral/Approach/Theorem2.lean#L397), is that it suffices that each bipartition of the species
+  the paper's own remark, [`Astral.thm2_note`](../../Astral/Approach/Theorem2.lean#L365), is that it suffices that each bipartition of the species
   tree appears in some gene tree, as later proofs use (Nute et al. 2018, Legried et al. 2021). How
   many gene trees this needs, jointly in the number of species and the shortest branch, is the open
   part of Shekhar, Roch and Mirarab's question (Section 10).
@@ -575,7 +576,7 @@ Neither builds on the paper, nor the paper on them; neither solves MQSST exactly
   it. This proves the final score directly on the rooted trees of the dynamic program, without the
   correspondence between their nodes and those of the unrooted tree. Checked in Lean
   ([`Phylogenetics.IsHierarchy.card_filter_isAnchorOf`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/Tree/AstralDP.lean#L474) in lean4-phylogenetics, and the bound
-  [`Astral.card_filter_isAnchorOf_le`](../../Astral/Approach/Recursion.lean#L423) for any rooted tree); the formalization follows the paper's
+  [`Astral.card_filter_isAnchorOf_le`](../../Astral/Approach/Recursion.lean#L409) for any rooted tree); the formalization follows the paper's
   route through Lemma 1.
 - Lafond and Scornavacca's Theorem 1 without their Lemma 3. The converse of the reduction takes an
   optimal tree, shows by Lemma 3 (over a page of their Section 3, removing leaves of `W` and `Z` and grafting the trees back) that it

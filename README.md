@@ -44,12 +44,12 @@ The theorems marked ✓ are compared with their statements in the Challenge
 | Theorem 1, running time ✓ | [`Astral.theorem1_time`](Astral/Approach/RunningTime.lean#L277) | At most `18 n² x² k` operations, for `k ≥ 1` binary gene trees. |
 | Theorem 1, default mode ✓ | [`Astral.theorem1_default`](Astral/Approach/RunningTime.lean#L285) | With the bipartitions of the gene trees, `x ≤ 2nk` and at most `72 n⁴ k³` operations. |
 | Exact version | [`Astral.exact_version`](Astral/Approach/Theorem1.lean#L137) | With all bipartitions, every tree ASTRAL can return has the largest score among all binary trees. |
-| Theorem 2 ✓ | [`Astral.theorem2_exact`](Astral/Approach/Theorem2.lean#L332) | For a binary species tree and independent gene trees under the multispecies coalescent, the probability that ASTRAL run exactly returns the unrooted species tree tends to 1. |
-| Theorem 2 ✓ | [`Astral.theorem2_default`](Astral/Approach/Theorem2.lean#L356) | The same in default mode. |
+| Theorem 2 ✓ | [`Astral.theorem2_exact`](Astral/Approach/Theorem2.lean#L300) | For a binary species tree and independent gene trees under the multispecies coalescent, the probability that ASTRAL run exactly returns the unrooted species tree tends to 1. |
+| Theorem 2 ✓ | [`Astral.theorem2_default`](Astral/Approach/Theorem2.lean#L324) | The same in default mode. |
 | Supplement, Lemma 1 | [`Astral.lemma1`](Astral/Approach/Tripartitions.lean#L168) | Each quartet tree `x₁x₂\|y₁y₂` induced by a tree maps to exactly two of its nodes. |
-| Section 2, the recursion | [`Astral.astralValue_eq_sup_nodeCount`](Astral/Approach/Recursion.lean#L655) | `C(A)` is the largest total support of a rooted binary tree on `A` with clusters in `X*`. |
-| Section 2, the final score | [`Astral.final_score`](Astral/Approach/Recursion.lean#L730) | `C(S)` is twice the score of the tree that backtracking produces. |
-| Supplement, the weights | [`Astral.supp_W`](Astral/Approach/Weights.lean#L749) | `W(N) = Σ_g Σ_{M ∈ Tri(g)} QI(N, M)` for binary gene trees. |
+| Section 2, the recursion | [`Astral.astralValue_eq_sup_nodeCount`](Astral/Approach/Recursion.lean#L641) | `C(A)` is the largest total support of a rooted binary tree on `A` with clusters in `X*`. |
+| Section 2, the final score | [`Astral.final_score`](Astral/Approach/Recursion.lean#L716) | `C(S)` is twice the score of the tree that backtracking produces. |
+| Supplement, the weights | [`Astral.supp_W`](Astral/Approach/Weights.lean#L730) | `W(N) = Σ_g Σ_{M ∈ Tri(g)} QI(N, M)` for binary gene trees. |
 | Section 2, NP-hardness | [`Astral.mqsst_npHard`](Astral/Approach/NPHard.lean#L375) | The decision version of MQSST with all bipartitions, with instances encoded in binary, is NP-hard. |
 | Section 2, the median tree | [`Astral.median_iff`](Astral/Approach/Median.lean#L55), [`Astral.median_consistent`](Astral/Approach/Median.lean#L103) | MQSST is a median tree problem, and the median tree is consistent. |
 
@@ -123,6 +123,7 @@ leaves implicit ([REPORT.md](docs/Astral/REPORT.md), Section 7).
 | [Mathlib](https://github.com/leanprover-community/mathlib4) | Finite sets, probability, the strong law of large numbers |
 | [lean4-phylogenetics](https://github.com/formal-phylogenetics/lean4-phylogenetics) | Trees as split families and hierarchies, quartet trees, the multispecies coalescent, ASTRAL's recursion and backtracking |
 | [lean4-phylo-species-tree](https://github.com/formal-phylogenetics/lean4-phylo-species-tree) | The hub's library of species tree estimation |
+| [lean4-phylo-astral](https://github.com/formal-phylogenetics/lean4-phylo-astral) | The library of ASTRAL and the methods built on it: under dominance of its quartet trees, a binary tree is the unique one of largest score (the end of the proof of Theorem 2) |
 | [lean4-allman2011](https://github.com/formal-phylogenetics/lean4-allman2011) | Allman, Degnan, Rhodes 2011: the four-taxon gene tree probabilities and the marginalization of the coalescent |
 | [lean4-complexity](https://github.com/vltanh/lean4-complexity) | Galil, Megiddo 1977: Cyclic Ordering is NP-complete |
 | [CSLib frontier library](https://github.com/cslib-community/cslib-frontier) (through lean4-complexity) | Polynomial time on multi-tape Turing machines, NP, polynomial-time reductions |

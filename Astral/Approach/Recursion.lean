@@ -47,25 +47,11 @@ induces it. -/
 def ConflictsWith (R : Finset (Finset X)) (s : QuartetTree X) : Prop :=
   ¬ ∃ H, IsHierarchy H ∧ R ⊆ H ∧ Displays (unroot H) s
 
-/-- In a family `H` that contains `R`, a node `U` of `R` has the same children as in `R` when the
-clusters of `H` properly inside `U` are clusters of `R`. -/
-theorem childClusters_eq_of_subset {R H : Finset (Finset X)} (hRH : R ⊆ H) {U : Finset X}
-    (h : ∀ B ∈ H, B ⊂ U → B ∈ R) : childClusters H U = childClusters R U := by
-  ext B
-  simp only [mem_childClusters]
-  constructor
-  · rintro ⟨hB, hBU, hmax⟩
-    exact ⟨h B hB hBU, hBU, fun C hC => hmax C (hRH hC)⟩
-  · rintro ⟨hB, hBU, hmax⟩
-    exact ⟨hRH hB, hBU, fun C hC hBC hCU => hmax C (h C hC hCU) hBC hCU⟩
+@[deprecated (since := "2026-12-14")] alias childClusters_eq_of_subset :=
+  Phylogenetics.childClusters_eq_of_forall
 
-omit [Fintype X] in
-/-- A binary rooted tree with clusters in `𝒞` has its clusters in every family containing `𝒞`. -/
-theorem isBinaryClusterTree_mono {𝒞 𝒞' : Finset (Finset X)} (h𝒞 : 𝒞 ⊆ 𝒞') {A : Finset X}
-    {R : Finset (Finset X)} (h : IsBinaryClusterTree 𝒞 A R) : IsBinaryClusterTree 𝒞' A R := by
-  induction h with
-  | leaf x => exact .leaf x
-  | node hA hB hAB _ _ ihA ihB => exact .node (h𝒞 hA) (h𝒞 hB) hAB ihA ihB
+@[deprecated (since := "2026-12-14")] alias isBinaryClusterTree_mono :=
+  Phylogenetics.IsBinaryClusterTree.mono
 
 omit [Fintype X] in
 /-- A nonempty set `C` has a binary rooted tree with clusters in `𝒞` when `𝒞` holds the nonempty
@@ -104,7 +90,7 @@ theorem exists_binary_extension {𝒞 : Finset (Finset X)} {A : Finset X} {R : F
     (hR : IsBinaryClusterTree 𝒞 A R) :
     ∃ H, IsHierarchy H ∧ (∀ B ∈ H, 2 ≤ #B → #(childClusters H B) = 2) ∧ R ⊆ H ∧
       ∀ U ∈ R, childClusters H U = childClusters R U := by
-  have hR' := isBinaryClusterTree_mono (subset_univ 𝒞) hR
+  have hR' := hR.mono (subset_univ 𝒞)
   by_cases hA : A = univ
   · subst hA
     exact ⟨R, hR'.isHierarchy, hR'.binary, Subset.rfl, fun _ _ => rfl⟩
@@ -116,7 +102,7 @@ theorem exists_binary_extension {𝒞 : Finset (Finset X)} {A : Finset X} {R : F
     rw [union_compl] at hnode
     have hsub : R ⊆ insert univ (R ∪ R') := fun B hB => mem_insert_of_mem (mem_union_left _ hB)
     refine ⟨_, hnode.isHierarchy, hnode.binary, hsub, fun U hU =>
-      childClusters_eq_of_subset hsub fun B hB hBU => ?_⟩
+      childClusters_eq_of_forall hsub fun B hB hBU => ?_⟩
     rcases mem_insert.1 hB with rfl | hB
     · exact absurd hBU (not_ssubset_of_subset (subset_univ U))
     rcases mem_union.1 hB with hB | hB
